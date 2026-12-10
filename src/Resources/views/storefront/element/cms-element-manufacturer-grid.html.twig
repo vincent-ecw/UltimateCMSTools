@@ -8,7 +8,7 @@
     {% set displayLogo = config.displayLogo.value is not null ? config.displayLogo.value : true %}
     {% set displayTitle = config.displayTitle.value is not null ? config.displayTitle.value : true %}
     {% set displayDescription = config.displayDescription.value is not null ? config.displayDescription.value : true %}
-    {% set columnsMobile = config.columnsMobile.value ?? '1' %}
+    {% set columnsMobile = config.columnsMobile.value is not null ? config.columnsMobile.value : '1' %}
 
     {% set requestedTheme = config.theme.value|default('classic') %}
     {% set theme = requestedTheme in ['classic', 'badge', 'basic', 'playful', 'modern'] ? requestedTheme : 'classic' %}

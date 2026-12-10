@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.2] - 2026-12-10
+
+### Fixed
+- Custom Product Carousel and Related Products: switching off "Navigation arrows" or "Navigation dots" had no effect in the storefront; the arrows and dots are now hidden when the option is off.
+- Manufacturer Grid: the "Columns on mobile" setting is now read reliably instead of possibly falling back to one column.
+
 ## [2.2.1] - 2026-12-10
 
 ### Fixed

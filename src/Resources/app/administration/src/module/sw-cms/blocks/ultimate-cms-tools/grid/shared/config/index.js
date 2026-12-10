@@ -113,6 +113,24 @@ Shopware.Component.register('uct-cms-block-columns-config', {
             },
         },
 
+        equalHeight: {
+            get() {
+                return this.block?.customFields?.uct_equal_height === true;
+            },
+            set(value) {
+                if (!this.canEdit) {
+                    return;
+                }
+                this.initCustomFields();
+                const customFields = Shopware.Utils.object.cloneDeep(this.block.customFields || {});
+                customFields.uct_equal_height = value === true;
+                this.block.customFields = customFields;
+                if ('_isDirty' in this.block) {
+                    this.block._isDirty = true;
+                }
+            },
+        },
+
         colCssClass: {
             get() {
                 return this.activeColumnConfig.cssClass || '';

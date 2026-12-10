@@ -25,3 +25,19 @@
     }
 }
 
+
+// Equal height: columns that hold only a Common Slider share the row width in
+// proportion to their slider's shape (width / height). Their content boxes then
+// get the same height, so the sliders line up without cropping. Columns without
+// a ratio keep their configured width. Below md the columns stack as usual.
+.cms-block-grid.uct-grid-row.uct-grid-row--equal-height > .uct-grid-col--ratio {
+    @include media-breakpoint-up(md) {
+        flex: var(--uct-col-ratio-md) 1 0%;
+        width: auto;
+        max-width: none;
+    }
+
+    @include media-breakpoint-up(lg) {
+        flex-grow: var(--uct-col-ratio-lg);
+    }
+}

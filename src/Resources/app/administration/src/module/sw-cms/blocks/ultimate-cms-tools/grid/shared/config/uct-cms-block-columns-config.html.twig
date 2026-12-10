@@ -4,6 +4,16 @@
         <span class="uct-columns-prompt-text">{{ $t('sw-cms.columnConfig.clickToSelectPrompt') }}</span>
     </div>
 
+    <!-- Row setting: equal height for Common Sliders side by side -->
+    <mt-switch
+        v-if="columnCount > 1"
+        v-model="equalHeight"
+        :disabled="!canEdit"
+        :label="$t('sw-cms.columnConfig.equalHeightLabel')"
+        :help-text="$t('sw-cms.columnConfig.equalHeightHelp')"
+        class="uct-config-field uct-columns-equal-height"
+    />
+
     <!-- Prominent Segmented Column Selector -->
     <div v-if="columnCount > 1" class="uct-columns-selector-wrapper">
         <label class="uct-columns-selector-label">{{ $t('sw-cms.columnConfig.columnSelectLabel') }}</label>

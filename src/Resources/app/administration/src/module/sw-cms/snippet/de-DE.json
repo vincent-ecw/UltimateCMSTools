@@ -903,7 +903,9 @@
             "addElement": "Element hinzufügen",
             "moveUp": "Nach oben verschieben",
             "moveDown": "Nach unten verschieben",
-            "removeElement": "Element entfernen"
+            "removeElement": "Element entfernen",
+            "equalHeightLabel": "Gleiche Höhe für Slider",
+            "equalHeightHelp": "Zeigt die Common Slider in dieser Zeile gleich hoch und immer vollständig (ohne Beschneiden). Die Spaltenbreiten richten sich dann nach dem Format des ersten Bildes jedes Sliders statt nach den festen Spaltengrößen. Gilt ab Tablet-Breite; auf Mobilgeräten werden die Spalten untereinander angezeigt. Platzieren Sie nur den Slider in der Spalte."
         },
         "detail": {
             "label": {

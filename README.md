@@ -616,6 +616,11 @@ The **Page Structure** block category provides 11 flexible Bootstrap-based grid 
   - **Background image:** Upload or select from media with automatic URL resolution.
   - **Background image mode:** Choose between `Cover`, `Contain`, or `Auto`.
   - **CSS class:** Add custom class names to specific columns.
+- **Equal height for sliders (row setting):** At the top of **Column Settings**, switch on **Equal height for sliders** to show Common Sliders placed side by side at the same height and always complete, also when the images contain text:
+  - Every column whose only element is a Common Slider gets a width that follows the shape of that slider's first image, so all those sliders end up exactly as tall. Other columns keep their configured width.
+  - Applies from tablet width (768px): between 768 and 991px the tablet image decides, from 992px the desktop image (each falling back like the slider itself). On mobile the columns stack and each slider shows its own shape.
+  - Inside such a row every slider keeps the shape of its first slide, so it no longer changes height between slides; later slides with another shape are shown whole (Contain) unless an image fit is chosen in the slider. The slider's Max Height is ignored there.
+  - The configured column sizes (e.g. 9/3) become approximate: the images decide the balance. Intro/outro text or dots placed outside the slider add height to that column only.
 - **Modern Vector Preview Illustrations:** Sleek SVG previews in the sidebar showcasing accurate column proportions and content layout structures.
 - **Explicit migration:** Convert selected legacy or early UltimateCmsTools blocks using `uct:grid:migrate`. The command previews changes by default and changes only block types when applied. Content, slot IDs and configuration remain intact. Existing shared names are never automatically taken over.
 

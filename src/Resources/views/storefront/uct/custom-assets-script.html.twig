@@ -1,0 +1,4 @@
+{% set customAssets = uct_custom_assets(config('UltimateCmsTools.customAssets')) %}
+{% if customAssets.jsPath ?? false %}
+    <script src="{{ asset(customAssets.jsPath, 'public') }}" defer></script>
+{% endif %}

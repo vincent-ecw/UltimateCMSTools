@@ -5,8 +5,8 @@
     {% endif %}
     {% set config = element.fieldConfig.elements %}
     {% set categories = element.data.categories %}
-    {% set displayImage = config.displayImage.value ?? true %}
-    {% set displayDescription = config.displayDescription.value ?? true %}
+    {% set displayImage = config.displayImage.value is not null ? config.displayImage.value : true %}
+    {% set displayDescription = config.displayDescription.value is not null ? config.displayDescription.value : true %}
     {% set navigationArrows = config.navigationArrows.value is not null ? config.navigationArrows.value : true %}
     {% set navigationDots = config.navigationDots.value is not null ? config.navigationDots.value : true %}
     {% set autoplay = config.autoplay.value is not null ? config.autoplay.value : true %}

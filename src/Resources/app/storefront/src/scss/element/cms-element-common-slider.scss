@@ -156,6 +156,19 @@
         }
     }
 
+    /* URL without a button label: the whole slide is the link */
+    .common-slider-link {
+        position: absolute;
+        inset: 0;
+        z-index: 4;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 3px solid var(--ecw-mapped-color-border-select, var(--bs-primary, #0d6efd));
+            outline-offset: -3px;
+        }
+    }
+
     .common-slider-arrow {
         &.common-slider-prev {
             left: 20px;

@@ -296,7 +296,9 @@
                         "altTextHelp": "Applies to desktop, tablet and mobile. Leave blank to use media alt text.",
                         "decorative": "Decorative image (empty alt text)",
                         "accessibleName": "Carousel accessible name",
-                        "headingLevel": "Slide title heading level"
+                        "headingLevel": "Slide title heading level",
+                        "buttonTextHelp": "Leave empty and fill in a URL to make the whole slide clickable.",
+                        "buttonUrlHelp": "With a button text a button is shown; without a button text the whole slide links to this URL."
                     }
                 },
                 "responsiveImage": {

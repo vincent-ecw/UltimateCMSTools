@@ -23,7 +23,8 @@
             "previous": "Previous slide",
             "next": "Next slide",
             "goTo": "Go to slide %number%",
-            "newTab": "opens in a new tab"
+            "newTab": "opens in a new tab",
+            "openSlide": "Open slide %number%"
         }
     }
 }

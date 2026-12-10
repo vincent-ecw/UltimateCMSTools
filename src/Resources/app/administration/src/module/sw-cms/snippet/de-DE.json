@@ -296,7 +296,9 @@
                         "altTextHelp": "Gilt für Desktop, Tablet und Mobilgerät. Leer lassen für den Medien-Alternativtext.",
                         "decorative": "Dekoratives Bild (leerer Alternativtext)",
                         "accessibleName": "Zugänglicher Karussellname",
-                        "headingLevel": "Überschriftenebene des Folientitels"
+                        "headingLevel": "Überschriftenebene des Folientitels",
+                        "buttonTextHelp": "Leer lassen und eine URL eintragen, um die gesamte Slide klickbar zu machen.",
+                        "buttonUrlHelp": "Mit Button-Text wird ein Button angezeigt; ohne Button-Text verlinkt die gesamte Slide auf diese URL."
                     }
                 },
                 "responsiveImage": {

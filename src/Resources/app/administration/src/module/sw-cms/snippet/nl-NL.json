@@ -296,7 +296,9 @@
                         "altTextHelp": "Geldt voor desktop, tablet en mobiel. Laat leeg voor de mediatekst.",
                         "decorative": "Decoratieve afbeelding (lege alt-tekst)",
                         "accessibleName": "Toegankelijke naam van carrousel",
-                        "headingLevel": "Kopniveau van diatitel"
+                        "headingLevel": "Kopniveau van diatitel",
+                        "buttonTextHelp": "Laat leeg en vul een URL in om de hele dia klikbaar te maken.",
+                        "buttonUrlHelp": "Met een knoptekst wordt een knop getoond; zonder knoptekst linkt de hele dia naar deze URL."
                     }
                 },
                 "responsiveImage": {

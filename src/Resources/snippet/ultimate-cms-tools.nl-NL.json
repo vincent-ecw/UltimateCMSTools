@@ -23,7 +23,8 @@
             "previous": "Vorige dia",
             "next": "Volgende dia",
             "goTo": "Ga naar dia %number%",
-            "newTab": "opent in een nieuw tabblad"
+            "newTab": "opent in een nieuw tabblad",
+            "openSlide": "Dia %number% openen"
         }
     }
 }

@@ -26,7 +26,10 @@
             {% for item in sliderItems %}
                 {% set buttonUrl = item.buttonUrl|default('')|uct_safe_url %}
                 {% set buttonTarget = item.buttonTarget|default('_self') == '_blank' ? '_blank' : '_self' %}
-                <div class="common-slider-item{% if loop.first %} active{% endif %}" role="group" aria-roledescription="{{ 'ultimateCmsTools.commonSlider.slide'|trans }}" aria-label="{{ 'ultimateCmsTools.commonSlider.position'|trans({'%current%': loop.index, '%total%': sliderItems|length}) }}"{% if not loop.first %} aria-hidden="true" inert{% endif %}>
+                {% set buttonText = item.buttonText|default('')|trim %}
+                {# A URL without a button label turns the whole slide into the link #}
+                {% set slideLink = buttonUrl and not buttonText %}
+                <div class="common-slider-item{% if loop.first %} active{% endif %}{% if slideLink %} common-slider-item--linked{% endif %}" role="group" aria-roledescription="{{ 'ultimateCmsTools.commonSlider.slide'|trans }}" aria-label="{{ 'ultimateCmsTools.commonSlider.position'|trans({'%current%': loop.index, '%total%': sliderItems|length}) }}"{% if not loop.first %} aria-hidden="true" inert{% endif %}>
                     {% set fallbackMedia = item.mediaMobile|default(item.mediaDesktop|default(item.mediaTablet|default(null))) %}
                     {% set imageAlt = item.decorative|default(false) ? '' : item.altText|default(fallbackMedia.translated.alt|default(item.title|default(''))) %}
                     {% if fallbackMedia %}
@@ -57,17 +60,22 @@
                     </picture>
                     {% endif %}
 
-                    {% if item.title or (item.buttonText and buttonUrl) %}
+                    {% if item.title or (buttonText and buttonUrl) %}
                         <div class="common-slider-overlay">
                             <div class="common-slider-overlay-content">
                                 {% if item.title %}
                                     <{{ heading }} class="common-slider-title">{{ item.title }}</{{ heading }}>
                                 {% endif %}
-                                {% if item.buttonText and buttonUrl %}
-                                    <a href="{{ buttonUrl }}" target="{{ buttonTarget }}" {% if buttonTarget == '_blank' %}rel="noopener noreferrer"{% endif %} class="btn btn-primary common-slider-btn">{{ item.buttonText }}{% if buttonTarget == '_blank' %}<span class="visually-hidden"> ({{ 'ultimateCmsTools.commonSlider.newTab'|trans }})</span>{% endif %}</a>
+                                {% if buttonText and buttonUrl %}
+                                    <a href="{{ buttonUrl }}" target="{{ buttonTarget }}" {% if buttonTarget == '_blank' %}rel="noopener noreferrer"{% endif %} class="btn btn-primary common-slider-btn">{{ buttonText }}{% if buttonTarget == '_blank' %}<span class="visually-hidden"> ({{ 'ultimateCmsTools.commonSlider.newTab'|trans }})</span>{% endif %}</a>
                                 {% endif %}
                             </div>
                         </div>
+                    {% endif %}
+
+                    {% if slideLink %}
+                        {% set slideLinkLabel = item.title|default(imageAlt)|default('ultimateCmsTools.commonSlider.openSlide'|trans({'%number%': loop.index})) %}
+                        <a href="{{ buttonUrl }}" target="{{ buttonTarget }}" {% if buttonTarget == '_blank' %}rel="noopener noreferrer"{% endif %} class="common-slider-link"><span class="visually-hidden">{{ slideLinkLabel }}{% if buttonTarget == '_blank' %} ({{ 'ultimateCmsTools.commonSlider.newTab'|trans }}){% endif %}</span></a>
                     {% endif %}
                 </div>
             {% endfor %}

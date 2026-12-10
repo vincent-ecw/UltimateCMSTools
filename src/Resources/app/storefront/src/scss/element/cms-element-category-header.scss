@@ -75,7 +75,8 @@
                 img {
                     width: 100%;
                     height: 100%;
-                    object-fit: cover;
+                    object-fit: var(--uct-image-fit, cover);
+                    object-position: var(--uct-image-position, center);
                     border-radius: 16px;
                 }
             }
@@ -177,7 +178,8 @@
                     img {
                         width: 100%;
                         height: 100%;
-                        object-fit: cover;
+                        object-fit: var(--uct-image-fit, cover);
+                        object-position: var(--uct-image-position, center);
                     }
                 }
             }
@@ -190,8 +192,10 @@
             background-color: var(--ecw-mapped-color-header-colored-back, var(--bs-dark, #0b1329));
             border-radius: 16px;
             padding: 48px;
-            background-size: cover;
-            background-position: right center;
+            // First layer is the dark gradient, second layer the configured image.
+            background-size: 100% 100%, var(--uct-image-bg-size, cover);
+            background-position: 0 0, var(--uct-image-position, right center);
+            background-repeat: no-repeat;
             min-height: 220px;
             display: flex;
             align-items: center;
@@ -335,7 +339,8 @@
                 img {
                     width: 100%;
                     height: 100%;
-                    object-fit: cover;
+                    object-fit: var(--uct-image-fit, cover);
+                    object-position: var(--uct-image-position, center);
                 }
             }
         }
@@ -426,8 +431,9 @@
                 top: 0;
                 bottom: 0;
                 width: 44%;
-                background-size: cover;
-                background-position: center;
+                background-size: var(--uct-image-bg-size, cover);
+                background-position: var(--uct-image-position, center);
+                background-repeat: no-repeat;
                 clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%);
 
                 @media (max-width: 991.98px) {

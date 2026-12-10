@@ -10,10 +10,12 @@
             <sw-tabs-item name="row2" :activeTab="active">
                 {{ $tc('sw-cms.elements.ultimateCmsTools.imageTextQuartet.config.tabs.row2') }}
             </sw-tabs-item>
+            <sw-tabs-item name="settings" :active-tab="active">{{ $t('sw-cms.elements.ultimateCmsTools.imageDisplay.settingsTab') }}</sw-tabs-item>
         </template>
 
         <template #content="{ active }">
             <div v-if="active === 'intro-outro'"><uct-cms-intro-outro v-model:intro="uctIntroText" v-model:outro="uctOutroText" /></div>
+            <div v-if="active === 'settings'"><uct-cms-image-display variant="image" default-fit="contain" v-model:fit="uctImageFit" v-model:position="uctImagePosition" /></div>
             <!-- Row 1 Tab -->
             <div v-if="active === 'row1'" class="sw-cms-el-config-image-text-quartet__tab-content">
                 <div class="sw-cms-el-config-image-text-quartet__media-group">

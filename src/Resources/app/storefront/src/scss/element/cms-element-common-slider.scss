@@ -98,7 +98,8 @@
         .common-slider-image {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: var(--uct-image-fit, cover);
+            object-position: var(--uct-image-position, center);
             display: block;
             max-height: inherit;
         }

@@ -1,0 +1,31 @@
+<div class="uct-cms-image-display">
+    <p class="uct-cms-image-display__title">
+        {{ $tc('sw-cms.elements.ultimateCmsTools.imageDisplay.title') }}
+    </p>
+
+    <sw-single-select
+        :value="fit"
+        :options="fitOptions"
+        :label="$tc(isProduct ? 'sw-cms.elements.ultimateCmsTools.imageDisplay.productMode' : 'sw-cms.elements.ultimateCmsTools.imageDisplay.fit')"
+        :help-text="fitHelp"
+        @update:value="$emit('update:fit', $event)"
+    />
+
+    <sw-single-select
+        v-if="showRatio"
+        :value="ratio"
+        :options="ratioOptions"
+        :label="$tc('sw-cms.elements.ultimateCmsTools.imageDisplay.ratio')"
+        :help-text="$tc('sw-cms.elements.ultimateCmsTools.imageDisplay.ratioHelp')"
+        @update:value="$emit('update:ratio', $event)"
+    />
+
+    <sw-single-select
+        v-if="showPosition"
+        :value="position"
+        :options="positionOptions"
+        :label="$tc('sw-cms.elements.ultimateCmsTools.imageDisplay.position')"
+        :help-text="$tc('sw-cms.elements.ultimateCmsTools.imageDisplay.positionHelp')"
+        @update:value="$emit('update:position', $event)"
+    />
+</div>

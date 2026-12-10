@@ -717,6 +717,61 @@
                     "list": "Select icon from a list",
                     "class": "Icon class",
                     "none": "No icon"
+                },
+                "imageDisplay": {
+                    "title": "Image display",
+                    "settingsTab": "Settings",
+                    "fit": "Image fit",
+                    "fitHelp": "How the image fills its frame. Cover fills the frame and crops the edges. Contain shows the whole image with empty space around it. Scale down works like Contain but never enlarges small images. Stretch fills the frame and distorts the image. Every option except Stretch keeps the image's aspect ratio, and the best image size is loaded automatically.",
+                    "backgroundFitHelp": "How the background image fills the area. Cover fills the area and crops the edges. Contain shows the whole image with empty space around it. Stretch fills the area and distorts the image.",
+                    "position": "Image position",
+                    "positionHelp": "Which part of the image stays visible when it is cropped, or where the image sits when it does not fill its frame.",
+                    "ratio": "Image frame ratio",
+                    "ratioHelp": "The shape of the image frame. Original image ratio gives every frame the shape of its own image, so nothing is cropped and there is no empty space, but tiles may differ in height. For identical tiles, pick the ratio of your images, such as 1:1 for square images. Themes with a fixed image shape keep their shape.",
+                    "productMode": "Product image mode",
+                    "productModeHelp": "Standard shows the whole product image without enlarging it. Cover fills the image area and crops the edges. Contain shows the whole image, enlarged to fit the image area.",
+                    "fits": {
+                        "default": "Theme default",
+                        "defaultWith": "Theme default ({fit})",
+                        "cover": "Cover (fill and crop)",
+                        "contain": "Contain (show whole image)",
+                        "scale-down": "Scale down (contain, never enlarge)",
+                        "fill": "Stretch (distorts the image)"
+                    },
+                    "fitNames": {
+                        "cover": "Cover",
+                        "contain": "Contain",
+                        "scale-down": "Scale down",
+                        "fill": "Stretch"
+                    },
+                    "positions": {
+                        "default": "Theme default",
+                        "center": "Center",
+                        "top": "Top",
+                        "bottom": "Bottom",
+                        "left": "Left",
+                        "right": "Right",
+                        "top-left": "Top left",
+                        "top-right": "Top right",
+                        "bottom-left": "Bottom left",
+                        "bottom-right": "Bottom right"
+                    },
+                    "ratios": {
+                        "default": "Theme default",
+                        "original": "Original image ratio",
+                        "1-1": "1:1 (square)",
+                        "4-3": "4:3 (landscape)",
+                        "3-4": "3:4 (portrait)",
+                        "3-2": "3:2 (landscape)",
+                        "2-3": "2:3 (portrait)",
+                        "16-9": "16:9 (wide)",
+                        "21-9": "21:9 (panorama)"
+                    },
+                    "productModes": {
+                        "standard": "Standard (whole image, never enlarged)",
+                        "cover": "Cover (fill and crop)",
+                        "contain": "Contain (whole image)"
+                    }
                 }
             }
         },

@@ -9,6 +9,7 @@ Component.register('sw-cms-el-config-subcategory-carousel', {
 
     mixins: [
         Shopware.Mixin.getByName('uct-intro-outro'),
+        Shopware.Mixin.getByName('uct-image-display'),
         Mixin.getByName('cms-element')
     ],
 

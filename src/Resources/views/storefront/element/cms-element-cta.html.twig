@@ -20,10 +20,11 @@
     {% set style = config.style.value|default('split-minimal') %}
     {% set textColor = config.textColor.value|default('dark') %}
     {% set minHeight = config.minHeight.value|default('')|uct_css_length %}
+    {% set imageDisplay = uct_image_display(element.fieldConfig.elements.imageFit.value|default(null), element.fieldConfig.elements.imagePosition.value|default(null)) %}
 
     {% if title or subtitle or buttonText or buttonSecondaryText %}
         <div class="cms-element-cta style-{{ style }} layout-{{ layout }} text-{{ textColor }}"
-             style="{% if backgroundImageUrl %}background-image: url('{{ backgroundImageUrl }}'); background-size: cover; background-position: center;{% endif %}{% if minHeight %} min-height: {{ minHeight }};{% endif %}">
+             style="{% if backgroundImageUrl %}background-image: url('{{ backgroundImageUrl }}'); background-size: {{ imageDisplay.backgroundSize }}; background-position: {{ imageDisplay.backgroundPosition }}; background-repeat: no-repeat;{% endif %}{% if minHeight %} min-height: {{ minHeight }};{% endif %}">
             
             {% if backgroundImage %}
                 <div class="cta-overlay"></div>

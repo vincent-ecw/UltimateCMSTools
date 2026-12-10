@@ -19,7 +19,8 @@
             width: 100%;
             height: auto;
             display: block;
-            object-fit: contain;
+            object-fit: var(--uct-image-fit, contain);
+            object-position: var(--uct-image-position, center);
         }
 
         .flexible-image-text__image-subcaption {
@@ -231,7 +232,8 @@
             .flexible-image-text__image {
                 width: 100%;
                 max-height: 420px;
-                object-fit: contain;
+                object-fit: var(--uct-image-fit, contain);
+                object-position: var(--uct-image-position, center);
                 border-top-left-radius: 20px;
                 border-top-right-radius: 20px;
             }

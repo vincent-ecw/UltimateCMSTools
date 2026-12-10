@@ -59,3 +59,9 @@ The inspected Häagen-Dazs original is 300 × 200 px. Its visible content in the
 - Storefront build, theme compilation and cache clearing completed in Docker.
 
 Security: no new endpoint or writable media operation; candidate data comes from DAL MediaEntity instances, URLs remain encoded by Shopware, attributes remain Twig-escaped, and thumbnail policy is explicitly scoped to plugin images.
+
+## Configurable image display (2.2.0)
+
+The fit and ratio policies above are now the **Theme default** of each element. Editors can override them per element in the Settings tab: image fit (cover, contain, scale-down, fill/stretch), focal position and, for tile/card frames, the frame ratio (original image ratio or a fixed ratio). `Core\ImageDisplay` validates the stored values against fixed lists and emits only CSS custom properties (`--uct-image-fit`, `--uct-image-position`, `--uct-image-ratio`, `--uct-image-bg-size`); element stylesheets read them with their previous values as fallback. "Original image ratio" sets each frame's ratio from the media metadata, so the frame matches the image exactly.
+
+Source selection follows the selected fit: the measured `sizes` treat fill like cover and scale-down like contain, and contain/scale-down/original-ratio frames drop the profile's height minimum because only the frame width limits the visible image. Product elements expose Shopware's own product card `displayMode` (standard, cover, contain).

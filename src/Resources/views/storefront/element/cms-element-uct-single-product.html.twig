@@ -3,10 +3,12 @@
         {% include '@UltimateCmsTools/storefront/utilities/uct-surrounding-text.html.twig' with { position: 'intro' } %}
     {% endif %}
     {% if element.data.product %}
+        {% set displayMode = element.fieldConfig.elements.displayMode.value|default('contain') %}{% if displayMode not in ['standard', 'cover', 'contain'] %}{% set displayMode = 'contain' %}{% endif %}
         <div class="cms-element-uct-single-product" data-uct-single-product
              data-uct-single-product-options="{{ {
                  url: path('frontend.uct.single_product', {productId: element.data.product.id}),
                  slotId: element.id,
+                 displayMode: displayMode,
                  errorMessage: 'ultimateCmsTools.singleProduct.error'|trans|striptags
              }|json_encode|e('html_attr') }}">
             <div class="uct-single-product-badges">
@@ -27,7 +29,7 @@
                     requiresSelection: element.data.requiresSelection,
                     slotId: element.id,
                     layout: 'standard',
-                    displayMode: 'contain'
+                    displayMode: displayMode
                 } %}
             </div>
             <p class="uct-single-product-error" role="status" aria-live="polite" data-single-product-error hidden></p>

@@ -21,8 +21,8 @@
         width: 100%;
         height: auto;
         max-height: var(--uct-responsive-image-max-height, none);
-        object-fit: contain;
-        object-position: left center;
+        object-fit: var(--uct-image-fit, contain);
+        object-position: var(--uct-image-position, left center);
         display: block;
         border-radius: var(
             --ecw-mapped-number-border-radius-md,

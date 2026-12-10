@@ -10,6 +10,7 @@ Component.register('sw-cms-el-config-flexible-image-text', {
 
     mixins: [
         Shopware.Mixin.getByName('uct-intro-outro'),
+        Shopware.Mixin.getByName('uct-image-display'),
         Mixin.getByName('cms-element'),
     ],
 

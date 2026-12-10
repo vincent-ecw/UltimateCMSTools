@@ -169,6 +169,8 @@
                     :helpText="$tc('sw-cms.elements.ultimateCmsTools.commonSlider.config.maxHeightHelp')"
                     :min="0">
                 </sw-number-field>
+
+                <uct-cms-image-display variant="image" default-fit="cover" v-model:fit="uctImageFit" v-model:position="uctImagePosition" />
             </div>
         </template>
     </sw-tabs>

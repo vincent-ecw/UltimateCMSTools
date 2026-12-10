@@ -20,8 +20,11 @@ final class MediaImageSourceBuilder
         'content' => [0, 0],
     ];
 
+    /** Fits that show the whole image: the frame height no longer limits the source. */
+    private const WHOLE_IMAGE_FITS = ['contain', 'scale-down'];
+
     /** @return list<array{url: string, width: int, height: int}> */
-    public function build(?MediaEntity $media, string $profile = 'content'): array
+    public function build(?MediaEntity $media, string $profile = 'content', ?string $fit = null): array
     {
         if ($media === null) {
             return [];
@@ -30,6 +33,10 @@ final class MediaImageSourceBuilder
         $originalWidth = (int) ($metadata['width'] ?? 0);
         $originalHeight = (int) ($metadata['height'] ?? 0);
         [$minimumWidth, $minimumHeight] = self::PROFILES[$profile] ?? self::PROFILES['content'];
+        if (\in_array($fit, self::WHOLE_IMAGE_FITS, true)) {
+            // A contained wide image is limited by the frame width only.
+            $minimumHeight = 0;
+        }
         $candidates = [];
         foreach ($media->getThumbnails() ?? [] as $thumbnail) {
             $width = $thumbnail->getWidth();

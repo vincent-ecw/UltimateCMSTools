@@ -1,5 +1,6 @@
 import './service/uct-grid-builder-settings.api.service';
 import './component/uct-cms-intro-outro';
+import './component/uct-cms-image-display';
 import './module/uct-custom-assets';
 import './component/uct-icon';
 import './module/sw-cms/elements/uct-single-product';

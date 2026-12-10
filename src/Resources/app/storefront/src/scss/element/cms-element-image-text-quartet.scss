@@ -47,7 +47,8 @@
         width: 100%;
         height: auto;
         max-height: 500px;
-        object-fit: contain;
+        object-fit: var(--uct-image-fit, contain);
+        object-position: var(--uct-image-position, center);
         border-radius: 8px;
         transition: transform 0.3s ease;
 

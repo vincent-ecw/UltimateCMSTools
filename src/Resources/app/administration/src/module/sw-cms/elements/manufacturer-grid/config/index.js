@@ -7,6 +7,7 @@ Shopware.Component.register('sw-cms-el-config-manufacturer-grid', {
 
     mixins: [
         Shopware.Mixin.getByName('uct-intro-outro'),
+        Shopware.Mixin.getByName('uct-image-display'),
         Shopware.Mixin.getByName('cms-element')
     ],
 

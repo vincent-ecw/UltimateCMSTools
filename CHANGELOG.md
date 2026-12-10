@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-10
+
+### Added
+- Image display settings in the Settings tab of every image element: image fit (Cover, Contain, Scale down, Stretch), image position (focal point) and, for tile and card elements, the image frame ratio (Original image ratio, 1:1, 4:3, 3:4, 3:2, 2:3, 16:9, 21:9). Covers Custom Carousel, Subcategory Carousel/Grid, Manufacturer Carousel/Grid, Common Slider, Responsive Image, Image and Text Quartet, Flexible Image and Text, Category Header and Call to Action. Elements without a Settings tab get one.
+- "Original image ratio" sizes each frame to the shape of its own image, so square or portrait images are no longer cut off in 4:3 frames.
+- Product image mode (Standard, Cover, Contain) for Custom Product Carousel, Related Products and Single Product, using Shopware's product card modes. Single Product keeps the selected mode when the variant is switched.
+- Administration snippets for the new settings in English, German and Dutch.
+
+### Changed
+- Responsive image sizing accounts for the Stretch and Scale down fits, and contained images no longer require thumbnails that are as tall as a cropped frame.
+- Element stylesheets read fit, position and frame ratio from CSS custom properties. Without a setting, each element keeps its previous default, so existing layouts look the same.
+
 ## [2.1.0] - 2026-12-10
 
 ### Added

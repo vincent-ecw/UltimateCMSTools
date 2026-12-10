@@ -18,8 +18,9 @@
 
     {% set ratio1 = config.ratio1.value|default('50-50') %}
     {% set ratio2 = config.ratio2.value|default('50-50') %}
+    {% set imageDisplay = uct_image_display(element.fieldConfig.elements.imageFit.value|default(null), element.fieldConfig.elements.imagePosition.value|default(null)) %}
 
-    <div class="cms-element-image-text-quartet">
+    <div class="cms-element-image-text-quartet"{% if imageDisplay.style %} style="{{ imageDisplay.style }}"{% endif %}>
         <!-- Row 1 -->
         <div class="image-text-quartet__row image-text-quartet__row--1 image-text-quartet__row--ratio-{{ ratio1 }}">
             <!-- Row 1 Column 1: Image -->

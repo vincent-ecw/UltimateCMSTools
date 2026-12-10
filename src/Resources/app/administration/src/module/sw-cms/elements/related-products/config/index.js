@@ -8,6 +8,7 @@ Component.register('sw-cms-el-config-related-products', {
 
     mixins: [
         Shopware.Mixin.getByName('uct-intro-outro'),
+        Shopware.Mixin.getByName('uct-image-display'),
         Mixin.getByName('cms-element')
     ],
 

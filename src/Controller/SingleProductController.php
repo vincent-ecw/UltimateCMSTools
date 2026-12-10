@@ -14,6 +14,8 @@ use VincentBourgonje\UltimateCmsTools\Core\SingleProductLoader;
 #[Route(defaults: ['_routeScope' => ['storefront']])]
 final class SingleProductController extends StorefrontController
 {
+    private const DISPLAY_MODES = ['standard', 'cover', 'contain'];
+
     public function __construct(private readonly SingleProductLoader $loader) {}
 
     #[Route(path: '/widgets/uct-single-product/{productId}', name: 'frontend.uct.single_product', requirements: ['productId' => '[0-9a-fA-F]{32}'], defaults: ['XmlHttpRequest' => true], methods: ['GET'])]
@@ -34,6 +36,12 @@ final class SingleProductController extends StorefrontController
             throw new BadRequestHttpException('Invalid variant group.');
         }
 
+        // Shopware product box image modes; anything else keeps the previous default.
+        $displayMode = $request->query->get('displayMode');
+        if (!\in_array($displayMode, self::DISPLAY_MODES, true)) {
+            $displayMode = 'contain';
+        }
+
         $data = $this->loader->load($productId, true, $context, $options, $switched);
         $response = $this->renderStorefront('@UltimateCmsTools/storefront/component/uct-single-product/card.html.twig', [
             'product' => $data->get('product'),
@@ -41,7 +49,7 @@ final class SingleProductController extends StorefrontController
             'showVariants' => true,
             'slotId' => $slotId,
             'layout' => 'standard',
-            'displayMode' => 'contain',
+            'displayMode' => $displayMode,
         ]);
         $response->headers->set('Cache-Control', 'private, no-store');
         return $response;

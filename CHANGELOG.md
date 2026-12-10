@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-10
+
+### Added
+- Grid builder: new row setting **Equal height for sliders** in Column Settings. Common Sliders side by side are shown at the same height and always complete (no cropping, no empty bars): each column holding only a Common Slider is sized by the shape of that slider's first image, per breakpoint (tablet image from 768px, desktop image from 992px). On mobile the columns stack as before. Off by default, so existing grids are unchanged. Admin texts in en-GB, de-DE and nl-NL.
+- Common Slider: inside such a row the slider keeps the shape of its first slide, so its height no longer jumps between slides; slides with another shape are shown whole.
+
 ## [2.3.0] - 2026-12-10
 
 ### Added

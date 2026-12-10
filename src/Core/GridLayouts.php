@@ -31,4 +31,18 @@ final class GridLayouts
             'width' => $width,
         ], $widths, array_keys($widths));
     }
+
+    /**
+     * Column a slot belongs to, matching the storefront grid template:
+     * "content", "content_*", "content1" and "content1_*" go to column 1,
+     * "contentN" and "contentN_*" to column N.
+     */
+    public function columnIndexForSlot(string $slot): ?int
+    {
+        if ($slot === 'content' || str_starts_with($slot, 'content_')) {
+            return 1;
+        }
+
+        return preg_match('/^content([1-9]\d*)(?:_|$)/D', $slot, $match) === 1 ? (int) $match[1] : null;
+    }
 }

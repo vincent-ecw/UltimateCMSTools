@@ -59,16 +59,19 @@
             <tag name="twig.extension" />
         </service>
         <service id="VincentBourgonje\UltimateCmsTools\Core\GridLayouts" />
+        <service id="VincentBourgonje\UltimateCmsTools\Core\SliderFrame" />
         <service id="VincentBourgonje\UltimateCmsTools\Core\GridColumnStyles" />
         <service id="VincentBourgonje\UltimateCmsTools\Twig\GridExtension">
             <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\GridLayouts" />
             <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\GridColumnStyles" />
+            <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\SliderFrame" />
             <tag name="twig.extension" />
         </service>
         <service id="VincentBourgonje\UltimateCmsTools\Subscriber\GridColumnsSubscriber">
             <argument type="service" id="media.repository" />
             <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\GridLayouts" />
             <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\GridColumnStyles" />
+            <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\SliderFrame" />
             <tag name="kernel.event_subscriber" />
         </service>
 

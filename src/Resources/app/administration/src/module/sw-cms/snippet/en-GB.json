@@ -903,7 +903,9 @@
             "addElement": "Add element",
             "moveUp": "Move up",
             "moveDown": "Move down",
-            "removeElement": "Remove element"
+            "removeElement": "Remove element",
+            "equalHeightLabel": "Equal height for sliders",
+            "equalHeightHelp": "Shows the Common Sliders in this row at the same height and always complete (no cropping). The column widths then follow the shape of each slider's first image instead of the fixed column sizes. Works from tablet width; on mobile the columns are stacked. Put only the slider in the column."
         },
         "detail": {
             "label": {

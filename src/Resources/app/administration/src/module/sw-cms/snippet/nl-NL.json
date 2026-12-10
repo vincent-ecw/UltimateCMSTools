@@ -897,7 +897,9 @@
             "addElement": "Element toevoegen",
             "moveUp": "Omhoog verplaatsen",
             "moveDown": "Omlaag verplaatsen",
-            "removeElement": "Element verwijderen"
+            "removeElement": "Element verwijderen",
+            "equalHeightLabel": "Gelijke hoogte voor sliders",
+            "equalHeightHelp": "Toont de Common Sliders in deze rij even hoog en altijd volledig (zonder bijsnijden). De kolombreedtes volgen dan de vorm van de eerste afbeelding van elke slider in plaats van de vaste kolommaten. Werkt vanaf tabletbreedte; op mobiel staan de kolommen onder elkaar. Plaats alleen de slider in de kolom."
         },
         "detail": {
             "label": {

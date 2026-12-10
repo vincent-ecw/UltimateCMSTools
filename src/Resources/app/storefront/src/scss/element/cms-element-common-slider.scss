@@ -211,6 +211,41 @@
     }
 }
 
+/* Inside an equal-height grid row the slider keeps the shape of its first slide
+   (per breakpoint) and shows every slide whole, so it never jumps or crops. */
+.uct-grid-row--equal-height .cms-element-common-slider.common-slider--framed {
+    .common-slider-wrapper {
+        height: auto;
+        max-height: none;
+        aspect-ratio: var(--uct-slider-ratio-sm);
+
+        @include media-breakpoint-up(md) {
+            aspect-ratio: var(--uct-slider-ratio-md);
+        }
+
+        @include media-breakpoint-up(lg) {
+            aspect-ratio: var(--uct-slider-ratio-lg);
+        }
+    }
+
+    .common-slider-item,
+    .common-slider-item.active {
+        position: absolute;
+        inset: 0;
+        max-height: none;
+    }
+
+    .common-slider-picture,
+    .common-slider-picture .common-slider-image {
+        height: 100%;
+        max-height: none;
+    }
+
+    .common-slider-picture .common-slider-image {
+        object-fit: var(--uct-image-fit, contain);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .cms-element-common-slider .common-slider-item,
     .cms-element-common-slider .common-slider-btn,

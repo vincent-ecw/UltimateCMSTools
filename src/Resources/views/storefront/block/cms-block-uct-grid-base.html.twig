@@ -1,8 +1,11 @@
-<div class="cms-block-grid uct-grid-row row">
+{% set uctEqualHeight = block.extensions.uctGrid.equalHeight ?? false %}
+<div class="cms-block-grid uct-grid-row row{% if uctEqualHeight %} uct-grid-row--equal-height{% endif %}">
     {% for col in gridColumns %}
         {% set colIndex = col.index %}
         {% set colConfig = block.customFields.uct_columns['col' ~ colIndex] ?? {} %}
         {% set colStyles = block.extensions.uctGrid.styles['col' ~ colIndex] ?? uct_grid_styles(colConfig) %}
+        {# Equal height: a column holding only a Common Slider is sized by the slider's shape #}
+        {% set colRatio = uctEqualHeight ? (block.extensions.uctGrid.ratios['col' ~ colIndex] ?? null) : null %}
 
         {% set colSlots = [] %}
         {% for el in block.slots %}
@@ -30,8 +33,8 @@
             {% set colSlots = orderedSlots %}
         {% endif %}
 
-        <div class="uct-grid-col {{ col.class }} {{ colConfig.cssClass ?? '' }}"
-             style="{{ colStyles }}">
+        <div class="uct-grid-col {{ col.class }}{% if colRatio %} uct-grid-col--ratio{% endif %} {{ colConfig.cssClass ?? '' }}"
+             style="{{ colStyles }}{% if colRatio %} --uct-col-ratio-md: {{ colRatio.md }}; --uct-col-ratio-lg: {{ colRatio.lg }};{% endif %}">
             <div class="uct-grid-col__content">
                 {% for element in colSlots %}
                     <div class="uct-grid-element" data-cms-element-id="{{ element.id }}">

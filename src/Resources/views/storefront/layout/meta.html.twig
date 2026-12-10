@@ -2,16 +2,22 @@
 
 {% block layout_head_stylesheet %}
     {{ parent() }}
-    {% set customAssets = config('UltimateCmsTools.customAssets') %}
+    {% set customAssets = uct_custom_assets(config('UltimateCmsTools.customAssets')) %}
     {% if customAssets.cssPath ?? false %}
-        <link rel="stylesheet" href="{{ asset(customAssets.cssPath, 'asset') }}">
+        <link rel="stylesheet" href="{{ asset(customAssets.cssPath, 'public') }}">
     {% endif %}
 {% endblock %}
 
+{# Rendered in the default mode of Shopware 6.7 (through the HMR block) and directly from Shopware 6.8 on. #}
+{% block layout_head_javascript_assets %}
+    {{ parent() }}
+    {% sw_include '@UltimateCmsTools/storefront/uct/custom-assets-script.html.twig' %}
+{% endblock %}
+
+{# @deprecated tag:v6.8.0 - The webpack HMR mode does not render `layout_head_javascript_assets`. #}
 {% block layout_head_javascript_hmr_mode %}
     {{ parent() }}
-    {% set customAssets = config('UltimateCmsTools.customAssets') %}
-    {% if customAssets.jsPath ?? false %}
-        <script src="{{ asset(customAssets.jsPath, 'asset') }}" defer></script>
+    {% if isHMRMode %}
+        {% sw_include '@UltimateCmsTools/storefront/uct/custom-assets-script.html.twig' %}
     {% endif %}
 {% endblock %}

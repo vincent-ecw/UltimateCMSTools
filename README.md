@@ -726,3 +726,11 @@ FAQ Harmonica and Harmonica List support uploading an icon, selecting from the s
 Open **Content → Custom CSS + JS**. Load a storefront channel, edit CSS and JavaScript in the syntax-highlighted editors, select target channels, and click **Save + compile**. This replaces both fields for every selected channel and compiles their assigned themes. Empty fields remove the corresponding asset. Channels retain independent code even when sharing a theme.
 
 Content-hashed external assets use Shopware’s public filesystem. CSS loads after theme styles: equal-specificity rules win, while inline styles, higher specificity and important declarations follow normal cascade rules. JavaScript loads with defer after theme scripts. Use plain CSS and classic JavaScript without HTML tags; SCSS and module imports are not compiled. Old hashed assets remain available to cached pages. Access is restricted to users with Shopware’s Administrator flag enabled, because JavaScript runs for storefront visitors. Delegated theme/configuration permissions, a role merely named Administrator, and API integrations do not grant access. This restriction is enforced for the screen, its API endpoints, and custom-code writes through the generic system configuration and DAL APIs. Fields are limited to 1 MB each, with up to 100 target channels.
+
+The generated files can be lost when a deployment replaces `public/` (it is not a shared directory by default). The plugin then rewrites them from the stored code automatically: on every theme compile, plugin update or activation, Shopware update, and on the first storefront request after a cache clear. No theme compile is needed. To restore them explicitly, for example as a deployment step, run:
+
+```sh
+bin/console uct:custom-assets:restore
+```
+
+Alternatively add `public/uct-custom-assets` to your deployment's shared directories.

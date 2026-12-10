@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-10
+
+### Added
+- Custom CSS + JS files are restored automatically from the stored code when they are missing, e.g. after a deployment replaced the `public/` directory. Restoration runs on every theme compile, plugin update/activation and Shopware update, and as a cached safeguard when the storefront renders.
+- Console command `bin/console uct:custom-assets:restore` to restore missing Custom CSS + JS files, e.g. as a deployment step.
+
+### Fixed
+- Custom JavaScript is now rendered through `layout_head_javascript_assets`, so it keeps loading with the Shopware 6.8 feature flag and after upgrading to Shopware 6.8. The deprecated webpack HMR mode is still supported.
+- Custom CSS + JS URLs use the `public` asset package, matching the public filesystem the files are written to. Shops with a separate asset filesystem or CDN no longer reference a missing file.
+
 ## [2.0.1] - 2026-11-03
 
 ### Fixed

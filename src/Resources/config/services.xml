@@ -28,6 +28,25 @@
             <argument type="service" id="shopware.filesystem.public" />
             <argument type="service" id="Shopware\Storefront\Theme\ThemeService" />
         </service>
+        <service id="VincentBourgonje\UltimateCmsTools\Core\CustomAssetsRestorer">
+            <argument type="service" id="system_config.repository" />
+            <argument type="service" id="shopware.filesystem.public" />
+            <argument type="service" id="cache.object" />
+            <argument type="service" id="logger" />
+        </service>
+        <service id="VincentBourgonje\UltimateCmsTools\Subscriber\CustomAssetsRestoreSubscriber">
+            <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\CustomAssetsRestorer" />
+            <argument type="service" id="logger" />
+            <tag name="kernel.event_subscriber" />
+        </service>
+        <service id="VincentBourgonje\UltimateCmsTools\Command\CustomAssetsRestoreCommand">
+            <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\CustomAssetsRestorer" />
+            <tag name="console.command" />
+        </service>
+        <service id="VincentBourgonje\UltimateCmsTools\Twig\CustomAssetsExtension">
+            <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\CustomAssetsRestorer" />
+            <tag name="twig.extension" />
+        </service>
         <service id="VincentBourgonje\UltimateCmsTools\Controller\CustomAssetsController" public="true">
             <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\CustomAssetsService" />
             <tag name="controller.service_arguments" />

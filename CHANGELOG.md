@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-10
+
+### Added
+- Common Slider: a slide with a Button URL but no Button Text is now clickable as a whole (it used to show nothing and ignore the URL). The slide link opens in the chosen target, has a visible keyboard focus outline and is named after the slide title, the image alt text or "Open slide N". Admin help texts explain the behaviour (en-GB, de-DE, nl-NL).
+
+### Fixed
+- Common Slider: a Button Text with only spaces no longer renders an empty button.
+
 ## [2.2.2] - 2026-12-10
 
 ### Fixed

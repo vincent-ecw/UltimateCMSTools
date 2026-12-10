@@ -91,12 +91,14 @@
                         <sw-text-field
                             v-model="slide.buttonText"
                             :label="$tc('sw-cms.elements.ultimateCmsTools.commonSlider.config.buttonText')"
+                            :helpText="$tc('sw-cms.elements.ultimateCmsTools.commonSlider.config.buttonTextHelp')"
                             @change="onChange">
                         </sw-text-field>
                         
                         <sw-text-field
                             v-model="slide.buttonUrl"
-                            :label="$tc('sw-cms.elements.ultimateCmsTools.commonSlider.config.buttonUrl')">
+                            :label="$tc('sw-cms.elements.ultimateCmsTools.commonSlider.config.buttonUrl')"
+                            :helpText="$tc('sw-cms.elements.ultimateCmsTools.commonSlider.config.buttonUrlHelp')">
                         </sw-text-field>
 
                         <sw-single-select

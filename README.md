@@ -121,8 +121,8 @@ Allows you to add, remove, and manage individual slides. For each slide, you can
 * **Tablet Image (`mediaIdTablet`):** The image displayed on viewport widths >= 768px and < 992px.
 * **Mobile Image (`mediaIdMobile`):** The image displayed on viewport widths < 768px.
 * **Title (Optional):** Heading text displayed as an overlay on the slide.
-* **Button Text (Optional):** Label for the Call-to-Action (CTA) button overlay.
-* **Button URL (Optional):** Destination link for the CTA button.
+* **Button Text (Optional):** Label for the Call-to-Action (CTA) button overlay. Leave it empty (and fill in a Button URL) to make the whole slide clickable instead of showing a button.
+* **Button URL (Optional):** Destination link for the CTA button, or for the whole slide when no Button Text is set. The slide link is named after the slide title, the image alt text, or "Open slide N" for screen readers.
 * **Button Target:** Opens the link in the same window (`_self`) or in a new tab/window (`_blank`).
 
 ##### Settings Tab

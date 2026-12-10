@@ -23,7 +23,8 @@
             "previous": "Vorherige Folie",
             "next": "Nächste Folie",
             "goTo": "Zur Folie %number%",
-            "newTab": "öffnet in einem neuen Tab"
+            "newTab": "öffnet in einem neuen Tab",
+            "openSlide": "Slide %number% öffnen"
         }
     }
 }

@@ -91,6 +91,8 @@
                     :min="0"
                     @change="onChange">
                 </sw-number-field>
+
+                <uct-cms-image-display variant="frame" default-fit="cover" v-model:fit="uctImageFit" v-model:position="uctImagePosition" v-model:ratio="uctImageRatio" />
             </div>
         </template>
     </sw-tabs>

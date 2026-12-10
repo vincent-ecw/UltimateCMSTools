@@ -27,7 +27,8 @@
     {% endif %}
 
 
-    <div class="{{ elementClasses }}"
+    {% set imageDisplay = uct_image_display(element.fieldConfig.elements.imageFit.value|default(null), element.fieldConfig.elements.imagePosition.value|default(null)) %}
+    <div class="{{ elementClasses }}"{% if imageDisplay.style %} style="{{ imageDisplay.style }}"{% endif %}
          {% if animation != 'none' %}data-flexible-image-text-animation="{{ animation }}"{% endif %}>
         
         {% if theme == 'offset' %}

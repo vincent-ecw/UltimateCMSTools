@@ -13,8 +13,9 @@
 
 	{% set maxWidth = config.maxWidth.value|default(0)|uct_bounded_int(0, 10000, 0) %}
 	{% set maxHeight = config.maxHeight.value|default(0)|uct_bounded_int(0, 10000, 0) %}
+	{% set imageDisplay = uct_image_display(element.fieldConfig.elements.imageFit.value|default(null), element.fieldConfig.elements.imagePosition.value|default(null)) %}
 
-	<div class="cms-element-responsive-image"{% if maxWidth or maxHeight %} style="{% if maxWidth %}--uct-responsive-image-max-width: {{ maxWidth }}px;{% endif %}{% if maxHeight %}--uct-responsive-image-max-height: {{ maxHeight }}px;{% endif %}"{% endif %}>
+	<div class="cms-element-responsive-image"{% if maxWidth or maxHeight or imageDisplay.style %} style="{% if maxWidth %}--uct-responsive-image-max-width: {{ maxWidth }}px;{% endif %}{% if maxHeight %}--uct-responsive-image-max-height: {{ maxHeight }}px;{% endif %}{{ imageDisplay.style }}"{% endif %}>
 		{% if mediaDesktop %}
 			{% if linkUrl %}
 				<a href="{{ linkUrl }}" target="{{ linkTarget }}" {% if linkTarget == '_blank' %}rel="noopener noreferrer"{% endif %} class="responsive-image-link">

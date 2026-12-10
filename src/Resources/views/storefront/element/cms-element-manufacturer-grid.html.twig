@@ -13,8 +13,9 @@
     {% set requestedTheme = config.theme.value|default('classic') %}
     {% set theme = requestedTheme in ['classic', 'badge', 'basic', 'playful', 'modern'] ? requestedTheme : 'classic' %}
 
+    {% set imageDisplay = uct_image_display(element.fieldConfig.elements.imageFit.value|default(null), element.fieldConfig.elements.imagePosition.value|default(null), element.fieldConfig.elements.imageRatio.value|default(null)) %}
     {% if manufacturers and manufacturers.count > 0 %}
-        <div class="cms-element-manufacturer-grid manufacturer-theme-{{ theme }}" style="--uct-description-lines: {{ descriptionLines }};">
+        <div class="cms-element-manufacturer-grid manufacturer-theme-{{ theme }}" style="--uct-description-lines: {{ descriptionLines }}; {{ imageDisplay.style }}">
             <div class="manufacturer-grid-container columns-mobile-{{ columnsMobile }}">
                 {% for manufacturer in manufacturers %}
                     {% set manufacturerUrl = manufacturer.link|uct_safe_url %}
@@ -25,7 +26,7 @@
                     {% if manufacturerUrl %}
                         <a href="{{ manufacturerUrl }}" class="manufacturer-card manufacturer-card--{{ theme }}" title="{{ manufacturer.translated.name }}" {% if isExternal %}target="_blank" rel="noopener noreferrer"{% else %}target="_self"{% endif %}>
                             {% if displayLogo and theme != 'badge' %}
-                                <div class="manufacturer-card-image-wrapper">
+                                <div class="manufacturer-card-image-wrapper"{% if media and imageDisplay.ratio == 'original' and media|uct_media_ratio %} style="--uct-image-ratio: {{ media|uct_media_ratio }};"{% endif %}>
                                     {% if media %}
                                         {% set attributes = {
                                             'class': 'manufacturer-card-logo',
@@ -35,6 +36,7 @@
                                         } %}
                                         {% sw_thumbnails 'manufacturer-card-thumbnails' with {
                                             uctImageProfile: theme == 'playful' ? 'logo-playful' : 'logo',
+                                            uctImageFit: imageDisplay.sourceFit,
                                             media: media,
                                             sizes: {default: '(min-width: 992px) 25vw, (min-width: 768px) 33.34vw, (min-width: 576px) 50vw, 100vw'},
                                             attributes: attributes
@@ -63,7 +65,7 @@
                     {% else %}
                         <div class="manufacturer-card manufacturer-card--{{ theme }}" title="{{ manufacturer.translated.name }}">
                             {% if displayLogo and theme != 'badge' %}
-                                <div class="manufacturer-card-image-wrapper">
+                                <div class="manufacturer-card-image-wrapper"{% if media and imageDisplay.ratio == 'original' and media|uct_media_ratio %} style="--uct-image-ratio: {{ media|uct_media_ratio }};"{% endif %}>
                                     {% if media %}
                                         {% set attributes = {
                                             'class': 'manufacturer-card-logo',
@@ -73,6 +75,7 @@
                                         } %}
                                         {% sw_thumbnails 'manufacturer-card-thumbnails' with {
                                             uctImageProfile: theme == 'playful' ? 'logo-playful' : 'logo',
+                                            uctImageFit: imageDisplay.sourceFit,
                                             media: media,
                                             sizes: {default: '(min-width: 992px) 25vw, (min-width: 768px) 33.34vw, (min-width: 576px) 50vw, 100vw'},
                                             attributes: attributes

@@ -1,4 +1,5 @@
 {% block element_custom_product_carousel %}
+    {% set displayMode = element.fieldConfig.elements.displayMode.value|default('standard') %}{% if displayMode not in ['standard', 'cover', 'contain'] %}{% set displayMode = 'standard' %}{% endif %}
     {% if element.config.uctIntroText.value|default('') %}
         {% include '@UltimateCmsTools/storefront/utilities/uct-surrounding-text.html.twig' with { position: 'intro' } %}
     {% endif %}
@@ -36,7 +37,7 @@
                                 uctImageProfile: 'content',
                                 sizes: {default: '320px'},
                                 'layout': 'standard',
-                                'displayMode': 'standard'
+                                'displayMode': displayMode
                             } %}
                         </div>
                     {% endfor %}

@@ -9,9 +9,15 @@ use Shopware\Storefront\Framework\Twig\TokenParser\ThumbnailTokenParser;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\TwigFilter;
+use VincentBourgonje\UltimateCmsTools\Core\ImageDisplay;
+use VincentBourgonje\UltimateCmsTools\Core\MediaImageSourceBuilder;
 use VincentBourgonje\UltimateCmsTools\Twig\CmsSecurityExtension;
+use VincentBourgonje\UltimateCmsTools\Twig\MediaImageExtension;
 
 require_once __DIR__ . '/../../../src/Twig/CmsSecurityExtension.php';
+require_once __DIR__ . '/../../../src/Core/ImageDisplay.php';
+require_once __DIR__ . '/../../../src/Core/MediaImageSourceBuilder.php';
+require_once __DIR__ . '/../../../src/Twig/MediaImageExtension.php';
 
 final class FlexibleImageTextReadMoreTest extends TestCase
 {
@@ -75,10 +81,22 @@ final class FlexibleImageTextReadMoreTest extends TestCase
         }
     }
 
+    public function testImageDisplaySettingsAreAllowlisted(): void
+    {
+        self::assertStringContainsString(
+            'style="--uct-image-fit: cover; --uct-image-bg-size: cover; --uct-image-position: center top;"',
+            $this->render(['imageFit' => ['value' => 'cover'], 'imagePosition' => ['value' => 'top']])
+        );
+        foreach ([[], ['imageFit' => ['value' => 'default']], ['imageFit' => ['value' => 'cover;color:red']]] as $config) {
+            self::assertStringNotContainsString('--uct-image', $this->render($config));
+        }
+    }
+
     private function render(array $config): string
     {
         $twig = new Environment(new FilesystemLoader(__DIR__ . '/../../../src/Resources/views/storefront/element'), ['autoescape' => 'html']);
         $twig->addExtension(new CmsSecurityExtension());
+        $twig->addExtension(new MediaImageExtension(new MediaImageSourceBuilder(), new ImageDisplay()));
         $twig->addExtension(new SwSanitizeTwigFilter(new HtmlSanitizer(cacheEnabled: false, sets: ['basic' => [
             'tags' => ['p', 'strong', 'a', 'br'], 'attributes' => ['href'],
         ]])));

@@ -9,6 +9,7 @@ Shopware.Service('cmsService').registerCmsElement({
     configComponent: 'sw-cms-el-config-custom-product-carousel',
     previewComponent: 'sw-cms-el-preview-custom-product-carousel',
     defaultConfig: {
+        displayMode: { source: 'static', value: 'standard' },
         uctIntroText: { source: 'static', value: '' },
         uctOutroText: { source: 'static', value: '' },
         productSelectionType: {

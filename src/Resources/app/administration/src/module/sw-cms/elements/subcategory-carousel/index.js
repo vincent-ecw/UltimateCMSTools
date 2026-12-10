@@ -9,6 +9,9 @@ Shopware.Service('cmsService').registerCmsElement({
     configComponent: 'sw-cms-el-config-subcategory-carousel',
     previewComponent: 'sw-cms-el-preview-subcategory-carousel',
     defaultConfig: {
+        imageFit: { source: 'static', value: 'default' },
+        imagePosition: { source: 'static', value: 'default' },
+        imageRatio: { source: 'static', value: 'default' },
         descriptionLines: { source: 'static', value: 3 },
         uctIntroText: { source: 'static', value: '' },
         uctOutroText: { source: 'static', value: '' },

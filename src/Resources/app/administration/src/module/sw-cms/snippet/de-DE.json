@@ -717,6 +717,61 @@
                     "list": "Icon aus einer Liste auswählen",
                     "class": "Icon-Klasse",
                     "none": "Kein Icon"
+                },
+                "imageDisplay": {
+                    "title": "Bilddarstellung",
+                    "settingsTab": "Einstellungen",
+                    "fit": "Bildanpassung",
+                    "fitHelp": "Wie das Bild seinen Rahmen ausfüllt. Füllen füllt den Rahmen und schneidet die Ränder ab. Einpassen zeigt das ganze Bild mit Freiraum drumherum. Verkleinern funktioniert wie Einpassen, vergrößert kleine Bilder aber nie. Strecken füllt den Rahmen und verzerrt das Bild. Alle Optionen außer Strecken behalten das Seitenverhältnis bei, und die optimale Bildgröße wird automatisch geladen.",
+                    "backgroundFitHelp": "Wie das Hintergrundbild die Fläche ausfüllt. Füllen füllt die Fläche und schneidet die Ränder ab. Einpassen zeigt das ganze Bild mit Freiraum drumherum. Strecken füllt die Fläche und verzerrt das Bild.",
+                    "position": "Bildposition",
+                    "positionHelp": "Welcher Teil des Bildes beim Zuschneiden sichtbar bleibt bzw. wo das Bild sitzt, wenn es den Rahmen nicht ausfüllt.",
+                    "ratio": "Seitenverhältnis des Bildrahmens",
+                    "ratioHelp": "Die Form des Bildrahmens. Originales Seitenverhältnis gibt jedem Rahmen die Form seines eigenen Bildes: Nichts wird zugeschnitten und es entsteht kein Freiraum, die Kacheln können jedoch unterschiedlich hoch sein. Für gleich große Kacheln wählen Sie das Seitenverhältnis Ihrer Bilder, z. B. 1:1 für quadratische Bilder. Themes mit fester Bildform behalten diese Form.",
+                    "productMode": "Darstellung Produktbild",
+                    "productModeHelp": "Standard zeigt das ganze Produktbild, ohne es zu vergrößern. Füllen füllt die Bildfläche und schneidet die Ränder ab. Einpassen zeigt das ganze Bild, vergrößert auf die Bildfläche.",
+                    "fits": {
+                        "default": "Theme-Standard",
+                        "defaultWith": "Theme-Standard ({fit})",
+                        "cover": "Füllen (zuschneiden)",
+                        "contain": "Einpassen (ganzes Bild)",
+                        "scale-down": "Verkleinern (einpassen, nie vergrößern)",
+                        "fill": "Strecken (verzerrt das Bild)"
+                    },
+                    "fitNames": {
+                        "cover": "Füllen",
+                        "contain": "Einpassen",
+                        "scale-down": "Verkleinern",
+                        "fill": "Strecken"
+                    },
+                    "positions": {
+                        "default": "Theme-Standard",
+                        "center": "Mitte",
+                        "top": "Oben",
+                        "bottom": "Unten",
+                        "left": "Links",
+                        "right": "Rechts",
+                        "top-left": "Oben links",
+                        "top-right": "Oben rechts",
+                        "bottom-left": "Unten links",
+                        "bottom-right": "Unten rechts"
+                    },
+                    "ratios": {
+                        "default": "Theme-Standard",
+                        "original": "Originales Seitenverhältnis",
+                        "1-1": "1:1 (quadratisch)",
+                        "4-3": "4:3 (Querformat)",
+                        "3-4": "3:4 (Hochformat)",
+                        "3-2": "3:2 (Querformat)",
+                        "2-3": "2:3 (Hochformat)",
+                        "16-9": "16:9 (breit)",
+                        "21-9": "21:9 (Panorama)"
+                    },
+                    "productModes": {
+                        "standard": "Standard (ganzes Bild, nie vergrößert)",
+                        "cover": "Füllen (zuschneiden)",
+                        "contain": "Einpassen (ganzes Bild)"
+                    }
                 }
             }
         },

@@ -9,6 +9,8 @@ Shopware.Service('cmsService').registerCmsElement({
     configComponent: 'sw-cms-el-config-category-header',
     previewComponent: 'sw-cms-el-preview-category-header',
     defaultConfig: {
+        imageFit: { source: 'static', value: 'default' },
+        imagePosition: { source: 'static', value: 'default' },
         uctIntroText: { source: 'static', value: '' },
         uctOutroText: { source: 'static', value: '' },
         design: {

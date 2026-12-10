@@ -106,5 +106,7 @@
             :label="$tc('sw-cms.elements.ultimateCmsTools.flexibleImageText.config.themeLabel')"
             :options="themeOptions">
         </sw-single-select>
+
+        <uct-cms-image-display variant="image" default-fit="contain" v-model:fit="uctImageFit" v-model:position="uctImagePosition" />
     </div>
 </div>

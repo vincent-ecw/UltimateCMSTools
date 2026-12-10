@@ -5,7 +5,7 @@
 {% block thumbnail_utility_img %}
     {% if uctImageProfile is defined %}
         {% set srcsetValues = [] %}
-        {% for candidate in media|uct_image_candidates(uctImageProfile) %}
+        {% for candidate in media|uct_image_candidates(uctImageProfile, uctImageFit|default(null)) %}
             {% set srcsetValues = srcsetValues|merge([candidate.url|sw_encode_url ~ ' ' ~ candidate.width ~ 'w']) %}
         {% endfor %}
         {% set attributes = attributes|merge({

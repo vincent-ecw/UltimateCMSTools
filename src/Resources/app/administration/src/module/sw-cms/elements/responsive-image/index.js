@@ -14,6 +14,8 @@ Shopware.Service('cmsService').registerCmsElement({
         mediaMobile: null
     },
     defaultConfig: {
+        imageFit: { source: 'static', value: 'default' },
+        imagePosition: { source: 'static', value: 'default' },
         uctIntroText: { source: 'static', value: '' },
         uctOutroText: { source: 'static', value: '' },
         mediaDesktop: {

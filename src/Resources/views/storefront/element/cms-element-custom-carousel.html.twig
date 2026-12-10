@@ -13,10 +13,11 @@
     {% set maxHeight = config.maxHeight.value|default(0)|uct_bounded_int(0, 2000, 0) %}
     {% set theme = config.theme.value|default('classic') %}
     {% set highlightActiveItem = config.highlightActiveItem.value is not null ? config.highlightActiveItem.value : false %}
+    {% set imageDisplay = uct_image_display(config.imageFit.value|default(null), config.imagePosition.value|default(null), config.imageRatio.value|default(null)) %}
 
     {% if items and items|length > 0 %}
         <div class="cms-element-custom-carousel uct-theme-{{ theme }} {% if highlightActiveItem %}uct-highlight-active{% endif %}"
-             style="--uct-description-lines: {{ descriptionLines }}; {% if maxHeight and maxHeight > 0 %}--uct-carousel-max-height: {{ maxHeight }}px; max-height: {{ maxHeight }}px;{% endif %}"
+             style="--uct-description-lines: {{ descriptionLines }}; {{ imageDisplay.style }} {% if maxHeight and maxHeight > 0 %}--uct-carousel-max-height: {{ maxHeight }}px; max-height: {{ maxHeight }}px;{% endif %}"
              data-custom-carousel="true"
              data-custom-carousel-options='{
                  "arrows": {{ navigationArrows ? "true" : "false" }},
@@ -43,7 +44,8 @@
                         <{% if hasLink %}a href="{{ buttonUrl }}" target="{{ buttonTarget }}" {% if buttonTarget == '_blank' %}rel="noopener noreferrer"{% endif %}{% else %}div{% endif %}
                            class="custom-card {% if highlightActiveItem and loop.first %}active{% endif %}">
                             
-                            <div class="custom-card-image-wrapper">
+                            {% set frameRatio = media and imageDisplay.ratio == 'original' ? media|uct_media_ratio : '' %}
+                            <div class="custom-card-image-wrapper"{% if frameRatio %} style="--uct-image-ratio: {{ frameRatio }};"{% endif %}>
                                 {% if media %}
                                     {% set attributes = {
                                         'class': 'custom-card-image',
@@ -53,6 +55,7 @@
                                     } %}
                                     {% sw_thumbnails 'custom-card-thumbnails' with {
                                         uctImageProfile: theme == 'media' ? 'card-media' : 'card',
+                                        uctImageFit: imageDisplay.sourceFit,
                                         media: media,
                                         sizes: {default: '320px'},
                                         attributes: attributes

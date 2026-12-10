@@ -11,8 +11,9 @@
     {% set requestedTheme = element.config.theme.value|default('classic') %}
     {% set theme = requestedTheme in ['classic', 'badge', 'basic', 'playful', 'modern'] ? requestedTheme : 'classic' %}
 
+    {% set imageDisplay = uct_image_display(element.fieldConfig.elements.imageFit.value|default(null), element.fieldConfig.elements.imagePosition.value|default(null), element.fieldConfig.elements.imageRatio.value|default(null)) %}
     {% if categories and categories.count > 0 %}
-        <div class="cms-element-subcategory-grid subcategory-theme-{{ theme }}" style="--uct-description-lines: {{ descriptionLines }};">
+        <div class="cms-element-subcategory-grid subcategory-theme-{{ theme }}" style="--uct-description-lines: {{ descriptionLines }}; {{ imageDisplay.style }}">
             <div class="subcategory-grid-container columns-mobile-{{ columnsMobile }}">
                 {% for category in categories %}
                     {% set categoryUrl = seoUrl('frontend.navigation.page', { navigationId: category.id }) %}
@@ -20,7 +21,7 @@
                     
                     <a href="{{ categoryUrl }}" class="subcategory-card subcategory-card--{{ theme }}" title="{{ category.translated.name }}">
                         {% if displayImage and theme != 'badge' %}
-                            <div class="subcategory-card-image-wrapper">
+                            <div class="subcategory-card-image-wrapper"{% if media and imageDisplay.ratio == 'original' and media|uct_media_ratio %} style="--uct-image-ratio: {{ media|uct_media_ratio }};"{% endif %}>
                                 {% if media %}
                                     {% set attributes = {
                                         'class': 'subcategory-card-image',
@@ -30,6 +31,7 @@
                                     } %}
                                     {% sw_thumbnails 'subcategory-card-thumbnails' with {
                                         uctImageProfile: theme == 'playful' ? 'card-playful' : (theme == 'modern' ? 'card-modern' : 'card'),
+                                        uctImageFit: imageDisplay.sourceFit,
                                         media: media,
                                         sizes: {default: '(min-width: 992px) 25vw, (min-width: 768px) 33.34vw, (min-width: 576px) 50vw, 100vw'},
                                         attributes: attributes

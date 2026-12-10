@@ -9,6 +9,8 @@ Shopware.Service('cmsService').registerCmsElement({
     configComponent: 'sw-cms-el-config-common-slider',
     previewComponent: 'sw-cms-el-preview-common-slider',
     defaultConfig: {
+        imageFit: { source: 'static', value: 'default' },
+        imagePosition: { source: 'static', value: 'default' },
         uctIntroText: { source: 'static', value: '' },
         uctOutroText: { source: 'static', value: '' },
         accessibleName: { source: 'static', value: '' },

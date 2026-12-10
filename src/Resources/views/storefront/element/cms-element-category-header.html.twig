@@ -25,7 +25,8 @@
     {% set media = mediaOverride ?: (category ? category.media : null) %}
     {% set backgroundImageUrl = media ? media.url|uct_css_url : '' %}
 
-    <div class="cms-element-category-header {{ designClass }}">
+    {% set imageDisplay = uct_image_display(element.fieldConfig.elements.imageFit.value|default(null), element.fieldConfig.elements.imagePosition.value|default(null)) %}
+    <div class="cms-element-category-header {{ designClass }}"{% if imageDisplay.style %} style="{{ imageDisplay.style }}"{% endif %}>
         {# Design 1: Minimal Card #}
         {% if rawDesign == 'design-1' %}
             <div class="category-header-card card-design-1">

@@ -36,6 +36,19 @@ final class MediaImageSourceBuilderTest extends TestCase
         self::assertSame([640, 800, 1600], array_column($sources, 'width'));
     }
 
+    public function testWholeImageFitsDropTheFrameHeightMinimum(): void
+    {
+        // Wide 4:1 banner in a 4:3 card: cover needs 480px height, contain only the width.
+        $media = $this->media(3200, 800, [[640, 160], [1920, 480]]);
+        $builder = new MediaImageSourceBuilder();
+        self::assertSame([1920, 3200], array_column($builder->build($media, 'card'), 'width'));
+        self::assertSame([1920, 3200], array_column($builder->build($media, 'card', 'cover'), 'width'));
+        self::assertSame([640, 1920, 3200], array_column($builder->build($media, 'card', 'contain'), 'width'));
+        self::assertSame([640, 1920, 3200], array_column($builder->build($media, 'card', 'scale-down'), 'width'));
+        // The width minimum still applies.
+        self::assertSame([3200], array_column($builder->build($this->media(3200, 800, [[400, 100]]), 'card', 'contain'), 'width'));
+    }
+
     public function testUnknownDimensionsAndMissingThumbnailsRemainUsable(): void
     {
         $builder = new MediaImageSourceBuilder();

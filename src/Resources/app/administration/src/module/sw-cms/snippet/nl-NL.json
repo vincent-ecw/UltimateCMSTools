@@ -717,6 +717,61 @@
                     "list": "Icoon uit een lijst kiezen",
                     "class": "Icoonklasse",
                     "none": "Geen icoon"
+                },
+                "imageDisplay": {
+                    "title": "Afbeeldingsweergave",
+                    "settingsTab": "Instellingen",
+                    "fit": "Afbeelding schalen",
+                    "fitHelp": "Hoe de afbeelding het kader vult. Vullen vult het kader en snijdt de randen af. Passend toont de hele afbeelding met lege ruimte eromheen. Verkleinen werkt als Passend, maar vergroot kleine afbeeldingen nooit. Uitrekken vult het kader en vervormt de afbeelding. Alle opties behalve Uitrekken behouden de beeldverhouding, en de optimale afbeeldingsgrootte wordt automatisch geladen.",
+                    "backgroundFitHelp": "Hoe de achtergrondafbeelding het vlak vult. Vullen vult het vlak en snijdt de randen af. Passend toont de hele afbeelding met lege ruimte eromheen. Uitrekken vult het vlak en vervormt de afbeelding.",
+                    "position": "Afbeeldingspositie",
+                    "positionHelp": "Welk deel van de afbeelding zichtbaar blijft bij bijsnijden, of waar de afbeelding staat als die het kader niet vult.",
+                    "ratio": "Beeldverhouding kader",
+                    "ratioHelp": "De vorm van het afbeeldingskader. Originele beeldverhouding geeft elk kader de vorm van de eigen afbeelding: er wordt niets bijgesneden en er is geen lege ruimte, maar tegels kunnen in hoogte verschillen. Kies voor gelijke tegels de verhouding van je afbeeldingen, zoals 1:1 voor vierkante afbeeldingen. Thema's met een vaste afbeeldingsvorm behouden die vorm.",
+                    "productMode": "Weergave productafbeelding",
+                    "productModeHelp": "Standaard toont de hele productafbeelding zonder die te vergroten. Vullen vult het afbeeldingsvlak en snijdt de randen af. Passend toont de hele afbeelding, vergroot tot het afbeeldingsvlak.",
+                    "fits": {
+                        "default": "Standaard van thema",
+                        "defaultWith": "Standaard van thema ({fit})",
+                        "cover": "Vullen (bijsnijden)",
+                        "contain": "Passend (hele afbeelding)",
+                        "scale-down": "Verkleinen (passend, nooit vergroten)",
+                        "fill": "Uitrekken (vervormt de afbeelding)"
+                    },
+                    "fitNames": {
+                        "cover": "Vullen",
+                        "contain": "Passend",
+                        "scale-down": "Verkleinen",
+                        "fill": "Uitrekken"
+                    },
+                    "positions": {
+                        "default": "Standaard van thema",
+                        "center": "Midden",
+                        "top": "Boven",
+                        "bottom": "Onder",
+                        "left": "Links",
+                        "right": "Rechts",
+                        "top-left": "Linksboven",
+                        "top-right": "Rechtsboven",
+                        "bottom-left": "Linksonder",
+                        "bottom-right": "Rechtsonder"
+                    },
+                    "ratios": {
+                        "default": "Standaard van thema",
+                        "original": "Originele beeldverhouding",
+                        "1-1": "1:1 (vierkant)",
+                        "4-3": "4:3 (liggend)",
+                        "3-4": "3:4 (staand)",
+                        "3-2": "3:2 (liggend)",
+                        "2-3": "2:3 (staand)",
+                        "16-9": "16:9 (breed)",
+                        "21-9": "21:9 (panorama)"
+                    },
+                    "productModes": {
+                        "standard": "Standaard (hele afbeelding, nooit vergroot)",
+                        "cover": "Vullen (bijsnijden)",
+                        "contain": "Passend (hele afbeelding)"
+                    }
                 }
             }
         },

@@ -11,6 +11,7 @@ Component.register('sw-cms-el-config-custom-product-carousel', {
 
     mixins: [
         Shopware.Mixin.getByName('uct-intro-outro'),
+        Shopware.Mixin.getByName('uct-image-display'),
         Mixin.getByName('cms-element')
     ],
 

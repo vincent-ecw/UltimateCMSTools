@@ -1,7 +1,7 @@
 import Plugin from 'src/plugin-system/plugin.class';
 
 export default class SingleProductPlugin extends Plugin {
-    static options = { url: '', slotId: '', errorMessage: '' };
+    static options = { url: '', slotId: '', displayMode: 'contain', errorMessage: '' };
 
     init() {
         this.card = this.el.querySelector('[data-single-product-card]');
@@ -17,6 +17,7 @@ export default class SingleProductPlugin extends Plugin {
         const url = new URL(this.options.url, window.location.origin);
         url.searchParams.set('slotId', this.options.slotId);
         url.searchParams.set('switched', group);
+        url.searchParams.set('displayMode', this.options.displayMode);
         this.el.querySelectorAll('[data-single-product-option]').forEach(input => {
             url.searchParams.set('options[' + input.dataset.singleProductOption + ']', input.value);
         });

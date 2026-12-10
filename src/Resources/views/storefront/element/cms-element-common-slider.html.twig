@@ -13,9 +13,10 @@
     {% set heading = config.headingLevel.value|default('h3') %}
     {% if heading not in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'] %}{% set heading = 'h3' %}{% endif %}
     {% set maxHeight = config.maxHeight.value|default(0)|uct_bounded_int(0, 2000, 0) %}
+    {% set imageDisplay = uct_image_display(element.fieldConfig.elements.imageFit.value|default(null), element.fieldConfig.elements.imagePosition.value|default(null)) %}
 
     <div class="cms-element-common-slider"
-         {% if maxHeight and maxHeight > 0 %}style="--uct-carousel-max-height: {{ maxHeight }}px; --common-slider-max-height: {{ maxHeight }}px;"{% endif %}
+         {% if (maxHeight and maxHeight > 0) or imageDisplay.style %}style="{% if maxHeight and maxHeight > 0 %}--uct-carousel-max-height: {{ maxHeight }}px; --common-slider-max-height: {{ maxHeight }}px; {% endif %}{{ imageDisplay.style }}"{% endif %}
          data-common-slider="true"
          role="region" aria-roledescription="{{ 'ultimateCmsTools.commonSlider.carousel'|trans }}"
          aria-label="{{ config.accessibleName.value|default('ultimateCmsTools.commonSlider.label'|trans) }}"

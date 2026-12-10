@@ -4,6 +4,8 @@
 
 A collection of CMS blocks and elements that enhance Shopware's Shopping Experiences with features that are essential for modern e-commerce page building.
 
+Version **2.2.0** adds [Image display](#image-display) settings (fit, position and frame ratio) to every image element, so images are no longer cut off unintentionally.
+
 Version **2.0.1** fixes standard Shopware image rendering inside grids, including unequal column widths.
 
 Version **2.0.0** introduces the optional Grid builder with independent names for coexistence with legacy grids. See the [migration guide](docs/GRID-MIGRATION.md) before upgrading early grid development versions.
@@ -80,6 +82,25 @@ All blocks registered by this plugin are grouped under the custom block category
 > * **Autoplay (`autoplay`):** Enables automatic slide cycling.
 > * **Autoplay Speed (`autoplaySpeed`):** Time in ms per slide (e.g. 5000 = 5s).
 > * **Max Height (`maxHeight`):** Maximum height in pixels (e.g. 500). Images scale and adapt automatically without being cut off.
+
+### Image display
+
+Every element that shows images has an **Image display** group in its **Settings** tab. Elements without settings of their own get a new Settings tab for it. Existing layouts keep their current look until you change these settings: **Theme default** uses the fit, position and frame shape each element had before.
+
+* **Image fit (`imageFit`):** `Theme default`, `Cover` (fills the frame, crops the edges), `Contain` (shows the whole image, with empty space around it), `Scale down` (like Contain, but never enlarges small images) or `Stretch` (fills the frame and distorts the image). Every option except Stretch keeps the image's aspect ratio.
+* **Image position (`imagePosition`):** The focal point: which part stays visible when cropping, or where the image sits inside its frame. `Center`, `Top`, `Bottom`, `Left`, `Right` or a corner.
+* **Image frame ratio (`imageRatio`, tile and card elements only):** `Original image ratio` gives every frame the shape of its own image, so nothing is cropped and there is no empty space; tiles can then differ in height. Fixed ratios: `1:1`, `4:3`, `3:4`, `3:2`, `2:3`, `16:9`, `21:9`. For identical tiles, pick the ratio of your images (e.g. 1:1 for square product photos). Themes with a fixed image shape (Playful, Modern, Horizontal) keep their shape.
+
+| Element | Settings | Theme default |
+| --- | --- | --- |
+| Custom Carousel, Subcategory Carousel, Subcategory Grid | Fit, position, frame ratio | Cover in a 4:3 frame (Custom Carousel Media theme: 20:17) |
+| Manufacturer Carousel, Manufacturer Grid | Fit, position, frame ratio | Contain in a 5:3 frame |
+| Common Slider | Fit, position | Cover; applies when Max Height limits the slide |
+| Responsive Image, Image and Text Quartet, Flexible Image and Text | Fit, position | Contain; applies when the height is limited (Max Height, 500px Quartet limit, Stacked theme) |
+| Category Header, Call to Action | Fit (Cover, Contain, Stretch), position | Cover; also applies to background images |
+| Custom Product Carousel, Related Products, Single Product | Product image mode (`displayMode`): Standard, Cover, Contain | Shopware's product card modes; Standard for carousels, Contain for Single Product |
+
+The storefront always loads the best image size: the visible image box is measured, and the source width is calculated for the selected fit (Cover and Stretch fill both dimensions; Contain and Scale down only need the visible image). Settings are validated against fixed lists before they reach the page.
 
 ---
 

@@ -52,8 +52,10 @@
             <tag name="controller.service_arguments" />
         </service>
         <service id="VincentBourgonje\UltimateCmsTools\Core\MediaImageSourceBuilder" />
+        <service id="VincentBourgonje\UltimateCmsTools\Core\ImageDisplay" />
         <service id="VincentBourgonje\UltimateCmsTools\Twig\MediaImageExtension">
             <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\MediaImageSourceBuilder" />
+            <argument type="service" id="VincentBourgonje\UltimateCmsTools\Core\ImageDisplay" />
             <tag name="twig.extension" />
         </service>
         <service id="VincentBourgonje\UltimateCmsTools\Core\GridLayouts" />

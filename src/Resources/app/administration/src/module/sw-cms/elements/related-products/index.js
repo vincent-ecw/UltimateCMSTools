@@ -9,6 +9,7 @@ Shopware.Service('cmsService').registerCmsElement({
     configComponent: 'sw-cms-el-config-related-products',
     previewComponent: 'sw-cms-el-preview-related-products',
     defaultConfig: {
+        displayMode: { source: 'static', value: 'standard' },
         uctIntroText: { source: 'static', value: '' },
         uctOutroText: { source: 'static', value: '' },
         carouselIndex: {

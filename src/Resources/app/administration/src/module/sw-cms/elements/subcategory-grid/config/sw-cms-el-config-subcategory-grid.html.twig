@@ -3,6 +3,7 @@
         <template #default="{ active }">
             <sw-tabs-item name="content" :active-tab="active">{{ $t('sw-cms.elements.ultimateCmsTools.introOutro.content') }}</sw-tabs-item>
             <sw-tabs-item name="intro-outro" :active-tab="active">{{ $t('sw-cms.elements.ultimateCmsTools.introOutro.tab') }}</sw-tabs-item>
+            <sw-tabs-item name="settings" :active-tab="active">{{ $t('sw-cms.elements.ultimateCmsTools.imageDisplay.settingsTab') }}</sw-tabs-item>
         </template>
         <template #content="{ active }">
             <div v-if="active === 'content'">
@@ -46,6 +47,7 @@
 
             </div>
             <div v-if="active === 'intro-outro'"><uct-cms-intro-outro v-model:intro="uctIntroText" v-model:outro="uctOutroText" /></div>
+            <div v-if="active === 'settings'"><uct-cms-image-display variant="frame" default-fit="cover" v-model:fit="uctImageFit" v-model:position="uctImagePosition" v-model:ratio="uctImageRatio" /></div>
         </template>
     </sw-tabs>
 </div>

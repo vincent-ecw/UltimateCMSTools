@@ -487,7 +487,8 @@
                             "cleanDivided": "Clean Divided (Columns with subtle dividers)"
                         },
                         "columnsLabel": "Columns (Desktop)"
-                    }
+                    },
+                    "emptyState": "Add statistics in the settings"
                 },
                 "button": {
                     "label": "Button",
@@ -585,7 +586,8 @@
                             "blank": "New Tab (_blank)"
                         },
                         "bundledIconHelp": "Bundled icons render identically in the editor and storefront."
-                    }
+                    },
+                    "emptyState": "Add items in the settings"
                 },
                 "flexibleImageText": {
                     "label": "Flexible Image and Text",

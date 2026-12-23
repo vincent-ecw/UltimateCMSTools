@@ -79,6 +79,9 @@ Shopware.Component.register('sw-cms-el-config-faq-harmonica', {
         },
 
         onAddFaq() {
+            if (!Array.isArray(this.element.config.faqs?.value)) {
+                this.element.config.faqs = { source: 'static', value: [] };
+            }
             this.element.config.faqs.value.push({
                 iconMode: 'none',
                 icon: '',

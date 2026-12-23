@@ -88,7 +88,7 @@ Shopware.Component.register('sw-cms-el-config-harmonica-list', {
         },
 
         onAddItem() {
-            if (!this.element.config.items) {
+            if (!Array.isArray(this.element.config.items?.value)) {
                 this.element.config.items = { source: 'static', value: [] };
             }
             this.element.config.items.value.push({

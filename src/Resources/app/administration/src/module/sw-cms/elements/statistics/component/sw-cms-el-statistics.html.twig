@@ -3,7 +3,7 @@
         {{ introText }}
     </div>
 
-    <div class="sw-cms-el-statistics__grid" :style="gridStyle">
+    <div v-if="items.length > 0" class="sw-cms-el-statistics__grid" :style="gridStyle">
         <div v-for="(item, index) in items" :key="index" class="sw-cms-el-statistics__item">
             <div v-if="item.title && theme === 'clean'" class="sw-cms-el-statistics__item-title">
                 {{ item.title }}
@@ -25,5 +25,9 @@
                 {{ item.subline }}
             </div>
         </div>
+    </div>
+    <div v-else class="sw-cms-el-statistics-empty">
+        <sw-icon name="regular-chart-line" />
+        <p>{{ $tc('sw-cms.elements.ultimateCmsTools.statistics.emptyState') }}</p>
     </div>
 </div>

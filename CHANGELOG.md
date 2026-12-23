@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.2] - 2026-12-23
+
+### Fixed
+- Icon List, Statistics, FAQ Harmonica and Harmonica List: the layout editor could show items that were not saved and did not appear in the storefront. Shopware merges an element's default configuration into the saved one position by position, so a shortened or emptied list was filled up again with the demo items in the editor. Removed items and empty lists now stay removed.
+
+### Changed
+- Icon List, Statistics, FAQ Harmonica and Harmonica List no longer add demo items to a new element; the list starts empty, like the sliders and carousels. Icon List and Statistics now show an "add items" hint in the layout editor while empty (en-GB, de-DE, nl-NL), like the harmonica elements already did. Existing layouts are unchanged in the storefront.
+- The "add item" buttons of Statistics, FAQ Harmonica and Harmonica List now also work when an element has no list yet.
+
+### Added
+- Documented the Icon List stability investigation and its resolution in `docs/ICON-LIST-STABILITY.md`.
+
 ## [2.4.1] - 2026-12-23
 
 ### Fixed

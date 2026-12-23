@@ -45,6 +45,12 @@ Version **2.0.0** introduces the optional Grid builder with independent names fo
 
 ---
 
+## List elements start empty
+
+Icon List, Statistics, FAQ Harmonica and Harmonica List no longer contain demo items: a new element starts with an empty list and shows a hint in the layout editor until items are added. This keeps the editor, the saved configuration and the storefront identical. Background: [Icon List stability investigation](docs/ICON-LIST-STABILITY.md).
+
+---
+
 ## Installation
 
 ### Option 1: Via Composer (Recommended)

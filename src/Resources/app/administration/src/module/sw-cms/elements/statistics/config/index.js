@@ -110,6 +110,9 @@ Component.register('sw-cms-el-config-statistics', {
         },
 
         onAddItem() {
+            if (!Array.isArray(this.element.config.items?.value)) {
+                this.element.config.items = { source: 'static', value: [] };
+            }
             this.element.config.items.value.push({
                 icon: 'star',
                 title: 'New Statistic',

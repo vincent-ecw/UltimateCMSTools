@@ -17,18 +17,7 @@ Shopware.Service('cmsService').registerCmsElement({
         },
         faqs: {
             source: 'static',
-            value: [
-                {
-                    icon: 'regular-comments',
-                    title: 'What is your return policy?',
-                    content: 'You can return any item within 30 days of purchase.'
-                },
-                {
-                    icon: 'regular-question-circle-s',
-                    title: 'How long does shipping take?',
-                    content: 'Standard shipping takes 3-5 business days.'
-                }
-            ]
+            value: [],
         }
     }
 });

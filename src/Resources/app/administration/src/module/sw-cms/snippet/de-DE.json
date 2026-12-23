@@ -487,7 +487,8 @@
                             "cleanDivided": "Clean Divided (Spalten mit dezenten Trennlinien)"
                         },
                         "columnsLabel": "Spalten (Desktop)"
-                    }
+                    },
+                    "emptyState": "Fügen Sie Statistiken in den Einstellungen hinzu"
                 },
                 "button": {
                     "label": "Button",
@@ -585,7 +586,8 @@
                             "blank": "Neuer Tab (_blank)"
                         },
                         "bundledIconHelp": "Die enthaltenen Icons werden im Editor und Storefront identisch dargestellt."
-                    }
+                    },
+                    "emptyState": "Fügen Sie Elemente in den Einstellungen hinzu"
                 },
                 "flexibleImageText": {
                     "label": "Flexibles Bild & Text",

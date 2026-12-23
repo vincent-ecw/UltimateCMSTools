@@ -1,5 +1,5 @@
 <div class="sw-cms-el-icon-list" :class="layoutClass">
-    <div class="sw-cms-el-icon-list__items">
+    <div v-if="items.length > 0" class="sw-cms-el-icon-list__items">
         <div v-for="(item, index) in items" :key="index" class="sw-cms-el-icon-list__item">
             <div v-if="item.icon && item.icon !== 'none'" class="sw-cms-el-icon-list__icon-wrapper">
                 <i v-if="item.icon === 'custom'" :class="item.customIconClass || 'sw-icon'" class="sw-cms-el-icon-list__custom-icon"></i>
@@ -15,5 +15,9 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div v-else class="sw-cms-el-icon-list-empty">
+        <sw-icon name="regular-list" />
+        <p>{{ $tc('sw-cms.elements.ultimateCmsTools.iconList.emptyState') }}</p>
     </div>
 </div>

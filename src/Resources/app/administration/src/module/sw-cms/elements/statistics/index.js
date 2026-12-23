@@ -25,26 +25,7 @@ Shopware.Service('cmsService').registerCmsElement({
         },
         items: {
             source: 'static',
-            value: [
-                {
-                    icon: 'avatar-multiple',
-                    title: 'Partners',
-                    number: '2,000+',
-                    subline: 'Preline partners',
-                },
-                {
-                    icon: 'speech-bubbles',
-                    title: 'Happy Customers',
-                    number: '85%',
-                    subline: 'Happy customers this year',
-                },
-                {
-                    icon: 'money-card',
-                    title: 'Ad Budget',
-                    number: '$55M+',
-                    subline: 'Ads managed yearly',
-                },
-            ],
+            value: [],
         },
     },
 });

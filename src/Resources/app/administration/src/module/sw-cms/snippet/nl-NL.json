@@ -487,7 +487,8 @@
                             "cleanDivided": "Clean Divided (Kolommen met subtiele scheidingslijnen)"
                         },
                         "columnsLabel": "Kolommen (Desktop)"
-                    }
+                    },
+                    "emptyState": "Voeg statistieken toe in de instellingen"
                 },
                 "button": {
                     "label": "Knop (Button)",
@@ -585,7 +586,8 @@
                             "blank": "Nieuw tabblad (_blank)"
                         },
                         "bundledIconHelp": "Gebundelde iconen worden hetzelfde weergegeven in de editor en storefront."
-                    }
+                    },
+                    "emptyState": "Voeg items toe in de instellingen"
                 },
                 "flexibleImageText": {
                     "label": "Flexibele afbeelding en tekst",

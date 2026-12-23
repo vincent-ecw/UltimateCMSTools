@@ -17,18 +17,7 @@ Shopware.Service('cmsService').registerCmsElement({
         },
         items: {
             source: 'static',
-            value: [
-                {
-                    icon: 'regular-comments',
-                    title: 'Harmonica item 1',
-                    content: 'Content for harmonica item 1.'
-                },
-                {
-                    icon: 'regular-question-circle-s',
-                    title: 'Harmonica item 2',
-                    content: 'Content for harmonica item 2.'
-                }
-            ]
+            value: [],
         }
     }
 });

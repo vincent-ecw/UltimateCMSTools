@@ -1,5 +1,4 @@
 import Plugin from 'src/plugin-system/plugin.class';
-import DomAccess from 'src/helper/dom-access.helper';
 
 export default class CustomCarouselPlugin extends Plugin {
     static options = {
@@ -11,15 +10,13 @@ export default class CustomCarouselPlugin extends Plugin {
     };
 
     init() {
-        try {
-            this.container = DomAccess.querySelector(this.el, '.custom-carousel-container');
-            this.prevBtn = this.options.arrows ? DomAccess.querySelector(this.el, '.custom-carousel-control.prev', false) : null;
-            this.nextBtn = this.options.arrows ? DomAccess.querySelector(this.el, '.custom-carousel-control.next', false) : null;
-            this.dots = this.options.dots ? DomAccess.querySelectorAll(this.el, '.custom-carousel-dot', false) : [];
-            this.cards = DomAccess.querySelectorAll(this.container, '.custom-card', false);
-        } catch (e) {
-            return;
-        }
+        this.container = this.el.querySelector('.custom-carousel-container');
+        if (!this.container) return;
+
+        this.prevBtn = this.options.arrows ? this.el.querySelector('.custom-carousel-control.prev') : null;
+        this.nextBtn = this.options.arrows ? this.el.querySelector('.custom-carousel-control.next') : null;
+        this.dots = this.options.dots ? this.el.querySelectorAll('.custom-carousel-dot') : [];
+        this.cards = this.container.querySelectorAll('.custom-card');
 
         if (!this.cards || this.cards.length === 0) return;
 
@@ -28,7 +25,7 @@ export default class CustomCarouselPlugin extends Plugin {
 
         if (this.originalCount > 1) {
             this.setupClones();
-            this.cards = DomAccess.querySelectorAll(this.container, '.custom-card', false);
+            this.cards = this.container.querySelectorAll('.custom-card');
             this.currentCardIndex = 2 * this.originalCount;
             this.scrollToCard(this.currentCardIndex, false);
         } else {

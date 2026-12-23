@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.1] - 2026-12-23
+
+### Fixed
+- Custom Carousel, Subcategory Carousel, Manufacturer Carousel and Custom Product Carousel: the arrows and dots did nothing on shops running an earlier Shopware 6.7 patch release. The carousels used the deprecated `DomAccess` helper, which in the bundled build calls `window.Feature.triggerDeprecationOrThrow()`; that function is missing in earlier 6.7 releases, so the carousel stopped during start-up without an error. The carousels now use native `querySelector()`/`querySelectorAll()` and work on every Shopware 6.7 release.
+
+### Changed
+- The carousels no longer hide start-up errors: a missing carousel container now stops the carousel explicitly, and any other error appears in the browser console.
+
 ## [2.4.0] - 2026-12-10
 
 ### Added

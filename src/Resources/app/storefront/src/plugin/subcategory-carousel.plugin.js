@@ -1,5 +1,4 @@
 import Plugin from 'src/plugin-system/plugin.class';
-import DomAccess from 'src/helper/dom-access.helper';
 
 export default class SubcategoryCarouselPlugin extends Plugin {
     static options = {
@@ -10,15 +9,13 @@ export default class SubcategoryCarouselPlugin extends Plugin {
     };
 
     init() {
-        try {
-            this.container = DomAccess.querySelector(this.el, '.subcategory-carousel-container');
-            this.prevBtn = this.options.arrows ? DomAccess.querySelector(this.el, '.subcategory-carousel-control.prev', false) : null;
-            this.nextBtn = this.options.arrows ? DomAccess.querySelector(this.el, '.subcategory-carousel-control.next', false) : null;
-            this.dots = this.options.dots ? DomAccess.querySelectorAll(this.el, '.subcategory-carousel-dot', false) : [];
-            this.cards = DomAccess.querySelectorAll(this.container, '.subcategory-card', false);
-        } catch (e) {
-            return;
-        }
+        this.container = this.el.querySelector('.subcategory-carousel-container');
+        if (!this.container) return;
+
+        this.prevBtn = this.options.arrows ? this.el.querySelector('.subcategory-carousel-control.prev') : null;
+        this.nextBtn = this.options.arrows ? this.el.querySelector('.subcategory-carousel-control.next') : null;
+        this.dots = this.options.dots ? this.el.querySelectorAll('.subcategory-carousel-dot') : [];
+        this.cards = this.container.querySelectorAll('.subcategory-card');
 
         if (!this.cards || this.cards.length === 0) return;
 
@@ -26,7 +23,7 @@ export default class SubcategoryCarouselPlugin extends Plugin {
 
         if (this.originalCount > 1) {
             this.setupClones();
-            this.cards = DomAccess.querySelectorAll(this.container, '.subcategory-card', false);
+            this.cards = this.container.querySelectorAll('.subcategory-card');
             const itemWidth = this.getItemWidth();
             if (itemWidth > 0) {
                 this.container.scrollLeft = this.originalCount * itemWidth;

@@ -1,5 +1,4 @@
 import Plugin from 'src/plugin-system/plugin.class';
-import DomAccess from 'src/helper/dom-access.helper';
 
 export default class CustomProductCarouselPlugin extends Plugin {
     static options = {
@@ -10,15 +9,13 @@ export default class CustomProductCarouselPlugin extends Plugin {
     };
 
     init() {
-        try {
-            this.container = DomAccess.querySelector(this.el, '.custom-product-carousel-container');
-            this.prevBtn = this.options.arrows ? DomAccess.querySelector(this.el, '.custom-product-carousel-control.prev', false) : null;
-            this.nextBtn = this.options.arrows ? DomAccess.querySelector(this.el, '.custom-product-carousel-control.next', false) : null;
-            this.dots = this.options.dots ? DomAccess.querySelectorAll(this.el, '.custom-product-carousel-dot', false) : [];
-            this.cards = DomAccess.querySelectorAll(this.container, '.product-slider-item', false);
-        } catch (e) {
-            return;
-        }
+        this.container = this.el.querySelector('.custom-product-carousel-container');
+        if (!this.container) return;
+
+        this.prevBtn = this.options.arrows ? this.el.querySelector('.custom-product-carousel-control.prev') : null;
+        this.nextBtn = this.options.arrows ? this.el.querySelector('.custom-product-carousel-control.next') : null;
+        this.dots = this.options.dots ? this.el.querySelectorAll('.custom-product-carousel-dot') : [];
+        this.cards = this.container.querySelectorAll('.product-slider-item');
 
         if (!this.cards || this.cards.length === 0) return;
 
@@ -26,7 +23,7 @@ export default class CustomProductCarouselPlugin extends Plugin {
 
         if (this.originalCount > 1) {
             this.setupClones();
-            this.cards = DomAccess.querySelectorAll(this.container, '.product-slider-item', false);
+            this.cards = this.container.querySelectorAll('.product-slider-item');
             const itemWidth = this.getItemWidth();
             if (itemWidth > 0) {
                 this.container.scrollLeft = this.originalCount * itemWidth;

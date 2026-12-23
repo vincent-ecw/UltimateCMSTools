@@ -1,5 +1,4 @@
 import Plugin from 'src/plugin-system/plugin.class';
-import DomAccess from 'src/helper/dom-access.helper';
 
 export default class ManufacturerCarouselPlugin extends Plugin {
     static options = {
@@ -10,15 +9,13 @@ export default class ManufacturerCarouselPlugin extends Plugin {
     };
 
     init() {
-        try {
-            this.container = DomAccess.querySelector(this.el, '.manufacturer-carousel-container');
-            this.prevBtn = this.options.arrows ? DomAccess.querySelector(this.el, '.manufacturer-carousel-control.prev', false) : null;
-            this.nextBtn = this.options.arrows ? DomAccess.querySelector(this.el, '.manufacturer-carousel-control.next', false) : null;
-            this.dots = this.options.dots ? DomAccess.querySelectorAll(this.el, '.manufacturer-carousel-dot', false) : [];
-            this.cards = DomAccess.querySelectorAll(this.container, '.manufacturer-card', false);
-        } catch (e) {
-            return;
-        }
+        this.container = this.el.querySelector('.manufacturer-carousel-container');
+        if (!this.container) return;
+
+        this.prevBtn = this.options.arrows ? this.el.querySelector('.manufacturer-carousel-control.prev') : null;
+        this.nextBtn = this.options.arrows ? this.el.querySelector('.manufacturer-carousel-control.next') : null;
+        this.dots = this.options.dots ? this.el.querySelectorAll('.manufacturer-carousel-dot') : [];
+        this.cards = this.container.querySelectorAll('.manufacturer-card');
 
         if (!this.cards || this.cards.length === 0) return;
 
@@ -26,7 +23,7 @@ export default class ManufacturerCarouselPlugin extends Plugin {
 
         if (this.originalCount > 1) {
             this.setupClones();
-            this.cards = DomAccess.querySelectorAll(this.container, '.manufacturer-card', false);
+            this.cards = this.container.querySelectorAll('.manufacturer-card');
             const itemWidth = this.getItemWidth();
             if (itemWidth > 0) {
                 this.container.scrollLeft = this.originalCount * itemWidth;
